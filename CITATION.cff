@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Open Genogram Notation"
+message: "If you use Open Genogram Notation, please cite it as below and link to https://genogramai.com/notation."
+type: dataset
+authors:
+  - name: "GenogramAI"
+    website: "https://genogramai.com"
+version: "1.0.0"
+date-released: "2026-12-03"
+license: CC-BY-4.0
+url: "https://genogramai.com/notation"
+repository-code: "https://github.com/GenogramAI/open-genogram-notation"
+abstract: "An open standard for drawing genograms: 177 symbols and lines with stable ids, Core and Extended conformance levels, layout, accessibility and key rules, and Genogram JSON, an interchange format for whole genograms with a JSON Schema, validator and reference renderer."
+keywords: [genogram, family therapy, social work, notation, open standard, JSON Schema]
