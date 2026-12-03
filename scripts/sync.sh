@@ -17,7 +17,7 @@ DL="$SRC/public/downloads/open-genogram-notation"
 # 1. TypeScript sources (not codec.ts: needs zlib; not examples.ts: site-only)
 rm -rf "$HERE/src/app" "$HERE/src/data"
 mkdir -p "$HERE/src/app" "$HERE/src/data"
-for f in format validate layout render spec specMarkdown mapping; do cp "$NOTATION/$f.ts" "$HERE/src/$f.ts"; done
+for f in format validate layout render spec specMarkdown mapping marks; do cp "$NOTATION/$f.ts" "$HERE/src/$f.ts"; done
 cp "$NOTATION"/app/*.ts "$HERE/src/app/"
 cp "$SRC/src/data/genogram-symbols.json" "$HERE/src/data/genogram-symbols.json"
 # Node ESM needs explicit .js extensions on relative imports and an import attribute on JSON.

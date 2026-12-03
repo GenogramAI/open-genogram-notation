@@ -1,6 +1,6 @@
 {
  "name": "GenogramAI genogram symbol dataset",
- "version": "1.0.0",
+ "version": "1.0.1",
  "updated": "2026-12-03",
  "url": "https://genogramai.com/genogram-symbols.json",
  "docs": "https://genogramai.com/mcp",
@@ -1916,7 +1916,7 @@
    "whenToUse": "Bicultural and multicultural histories.",
    "url": "https://genogramai.com/guide/genogram-symbols/immigration-symbol",
    "notation": "extended",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 30\" width=\"32\" height=\"48\"><line x1=\"10\" y1=\"0\" x2=\"10\" y2=\"30\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"10\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" font-family=\"serif\" fill=\"#0f172a\">~</text></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 30\" width=\"32\" height=\"48\"><line x1=\"10\" y1=\"0\" x2=\"10\" y2=\"30\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(10,15)\"><g transform=\"scale(0.85)\"><path d=\"M-6,1.6 C-4.2,-3.2 -1.4,-3.2 0,0 S4.2,3.2 6,-1.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-6,1.6 C-4.2,-3.2 -1.4,-3.2 0,0 S4.2,3.2 6,-1.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></g></svg>"
   },
   {
    "aliases": [
@@ -1940,7 +1940,7 @@
    "whenToUse": "Immigration and migration histories, often with the year and countries as a label.",
    "url": "https://genogramai.com/guide/genogram-symbols/immigration-symbol",
    "notation": "extended",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 30\" width=\"32\" height=\"48\"><line x1=\"10\" y1=\"0\" x2=\"10\" y2=\"30\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"10\" y=\"13\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" font-family=\"serif\" fill=\"#0f172a\">~</text><text x=\"10\" y=\"23\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" font-family=\"serif\" fill=\"#0f172a\">~</text></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 30\" width=\"32\" height=\"48\"><line x1=\"10\" y1=\"0\" x2=\"10\" y2=\"30\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(10,10.5)\"><g transform=\"scale(1.15)\"><path d=\"M-6,1.6 C-4.2,-3.2 -1.4,-3.2 0,0 S4.2,3.2 6,-1.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-6,1.6 C-4.2,-3.2 -1.4,-3.2 0,0 S4.2,3.2 6,-1.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></g><g transform=\"translate(10,19.5)\"><g transform=\"scale(0.85)\"><path d=\"M-6,1.6 C-4.2,-3.2 -1.4,-3.2 0,0 S4.2,3.2 6,-1.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-6,1.6 C-4.2,-3.2 -1.4,-3.2 0,0 S4.2,3.2 6,-1.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linecap=\"round\"/></g></g></svg>"
   },
   {
    "aliases": [
@@ -4389,7 +4389,7 @@
    "drawing": "The same half drawn as diagonal stripes in the condition's colour.",
    "whenToUse": "Classic shading is the default medical style for new genograms. Each condition keeps its own category colour.",
    "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-suspected-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath><pattern id=\"mcg-suspected-p0\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"5\" height=\"5\" fill=\"#fff\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#f97316\" stroke-width=\"1.8\"/></pattern></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-suspected-clip)\"><path d=\"M 0 0 L 60.00 0.00 A 60 60 0 0 1 0.00 60.00 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"url(#mcg-suspected-p0)\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-suspected-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath><pattern id=\"mcg-suspected-p0\" width=\"5\" height=\"5\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"5\" height=\"5\" fill=\"#fff\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"5\" stroke=\"#f97316\" stroke-width=\"2.4\"/></pattern></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-suspected-clip)\"><path d=\"M 0 0 L 60.00 0.00 A 60 60 0 0 1 0.00 60.00 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"url(#mcg-suspected-p0)\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
    "notation": "standard"
   },
   {
@@ -4407,10 +4407,10 @@
    "category": "medical-shading",
    "group": "classic",
    "meaning": "An illness that is in remission.",
-   "drawing": "The lower-left quarter filled, plus a vertical line from the centre up to the top edge.",
+   "drawing": "The lower-left quarter filled, plus a bold vertical line from the centre up to the top edge.",
    "whenToUse": "Classic shading is the default medical style for new genograms. Each condition keeps its own category colour.",
    "url": "https://genogramai.com/guide/genogram-symbols#medical-categories",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-remission-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-remission-clip)\"><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -42.43 42.43 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"#2563eb\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-40\" stroke=\"#2563eb\" stroke-width=\"3.2\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-remission-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-remission-clip)\"><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -42.43 42.43 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"#2563eb\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-40\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-40\" stroke=\"#2563eb\" stroke-width=\"4\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
    "notation": "standard"
   },
   {
@@ -4429,10 +4429,10 @@
    "category": "medical-shading",
    "group": "classic",
    "meaning": "The person is in recovery from alcohol or drug abuse.",
-   "drawing": "The lower-left quarter filled, plus a horizontal line from the centre to the right edge.",
+   "drawing": "The lower-left quarter filled, plus a bold horizontal line from the centre to the right edge.",
    "whenToUse": "Classic shading is the default medical style for new genograms. Each condition keeps its own category colour.",
    "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-substance-recovery-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-substance-recovery-clip)\"><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -42.43 42.43 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"#f97316\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#f97316\" stroke-width=\"3.2\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-substance-recovery-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-substance-recovery-clip)\"><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -42.43 42.43 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"#f97316\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#f97316\" stroke-width=\"4\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
    "notation": "standard"
   },
   {
@@ -4449,10 +4449,10 @@
    "category": "medical-shading",
    "group": "classic",
    "meaning": "In recovery from substance abuse while living with a physical or mental illness.",
-   "drawing": "The left half filled for the illness, plus the horizontal recovery line.",
+   "drawing": "The left half filled for the illness, plus the bold horizontal recovery line from the centre to the right edge.",
    "whenToUse": "Classic shading is the default medical style for new genograms. Each condition keeps its own category colour.",
    "url": "https://genogramai.com/guide/genogram-symbols#medical-categories",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-recovery-with-problems-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-recovery-with-problems-clip)\"><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -60.00 0.00 A 60 60 0 0 1 -0.00 -60.00 Z\" fill=\"#2563eb\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#f97316\" stroke-width=\"3.2\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-recovery-with-problems-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-recovery-with-problems-clip)\"><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -60.00 0.00 A 60 60 0 0 1 -0.00 -60.00 Z\" fill=\"#2563eb\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#f97316\" stroke-width=\"4\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
    "notation": "standard"
   },
   {
@@ -4469,10 +4469,10 @@
    "category": "medical-shading",
    "group": "classic",
    "meaning": "In recovery from substance abuse, with an illness in remission.",
-   "drawing": "The lower-left quarter filled, plus both lines (a cross from the centre).",
+   "drawing": "The lower-left quarter filled, plus both bold lines (up and to the right from the centre).",
    "whenToUse": "Classic shading is the default medical style for new genograms. Each condition keeps its own category colour.",
    "url": "https://genogramai.com/guide/genogram-symbols#medical-categories",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-recovery-both-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-recovery-both-clip)\"><path d=\"M 0 0 L -42.43 42.43 A 60 60 0 0 1 -55.43 22.96 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"#2563eb\"/><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -22.96 55.43 A 60 60 0 0 1 -42.43 42.43 Z\" fill=\"#f97316\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-40\" stroke=\"#2563eb\" stroke-width=\"3.2\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#f97316\" stroke-width=\"3.2\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><defs><clipPath id=\"mcg-recovery-both-clip\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\"/></clipPath></defs><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><g clip-path=\"url(#mcg-recovery-both-clip)\"><path d=\"M 0 0 L -42.43 42.43 A 60 60 0 0 1 -55.43 22.96 A 60 60 0 0 1 -60.00 0.00 Z\" fill=\"#2563eb\"/><path d=\"M 0 0 L 0.00 60.00 A 60 60 0 0 1 -22.96 55.43 A 60 60 0 0 1 -42.43 42.43 Z\" fill=\"#f97316\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-40\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-40\" stroke=\"#2563eb\" stroke-width=\"4\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#0f172a\" stroke-width=\"6\"/><line x1=\"0\" y1=\"0\" x2=\"40\" y2=\"0\" stroke=\"#f97316\" stroke-width=\"4\"/></g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>",
    "notation": "standard"
   },
   {
@@ -4513,11 +4513,11 @@
    "category": "medical-shading",
    "group": "quadrants",
    "meaning": "A suspected, unconfirmed condition in quadrant style.",
-   "drawing": "The condition's quadrant drawn faded (30% opacity).",
+   "drawing": "The condition's quadrant drawn faded (30% opacity) with a dashed outline.",
    "whenToUse": "Possible diagnoses not yet confirmed.",
    "notation": "extended",
    "url": "https://genogramai.com/guide/genogram-symbols#medical-categories",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><rect x=\"-20\" y=\"-20\" width=\"20\" height=\"20\" fill=\"#dc2626\" opacity=\"0.3\"/><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\"/><rect x=\"-20\" y=\"-20\" width=\"20\" height=\"20\" fill=\"#dc2626\" opacity=\"0.3\"/><rect x=\"-18.5\" y=\"-18.5\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-dasharray=\"2.6 2\"/><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/></svg>"
   },
   {
    "aliases": [
@@ -4841,12 +4841,12 @@
    "group": "religion",
    "appValue": "Religion.CHRISTIANITY",
    "meaning": "The person's religion or faith is Christian.",
-   "drawing": "A small badge beside the symbol showing ✝. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a Latin cross. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">✝</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><path d=\"M0,-7 V7 M-4.6,-2.6 H4.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/></g></svg>"
   },
   {
    "aliases": [
@@ -4864,12 +4864,12 @@
    "group": "religion",
    "appValue": "Religion.CATHOLIC",
    "meaning": "The person's religion or faith is Catholic.",
-   "drawing": "A small badge beside the symbol showing ✝. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing the letters CA. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">✝</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0f172a\">CA</text></g></svg>"
   },
   {
    "aliases": [
@@ -4887,12 +4887,12 @@
    "group": "religion",
    "appValue": "Religion.ORTHODOX",
    "meaning": "The person's religion or faith is Orthodox.",
-   "drawing": "A small badge beside the symbol showing ☦. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a three-bar Orthodox cross. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">☦</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><path d=\"M0,-7.5 V7.5 M-2.4,-4.8 H2.4 M-4.6,-1.6 H4.6 M-3.2,5.4 L3.2,2.6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.7\"/></g></svg>"
   },
   {
    "aliases": [
@@ -4910,12 +4910,12 @@
    "group": "religion",
    "appValue": "Religion.MORMON",
    "meaning": "The person's religion or faith is Mormon.",
-   "drawing": "A small badge beside the symbol showing M. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing the letter M. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">M</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"3.96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0f172a\">M</text></g></svg>"
   },
   {
    "aliases": [
@@ -4933,12 +4933,12 @@
    "group": "religion",
    "appValue": "Religion.JEHOVAH_WITNESS",
    "meaning": "The person's religion or faith is Jehovah's Witness.",
-   "drawing": "A small badge beside the symbol showing JW. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing the letters JW. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">JW</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0f172a\">JW</text></g></svg>"
   },
   {
    "aliases": [
@@ -4956,12 +4956,12 @@
    "group": "religion",
    "appValue": "Religion.JUDAISM",
    "meaning": "The person's religion or faith is Jewish.",
-   "drawing": "A small badge beside the symbol showing ✡. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a Star of David. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">✡</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><path d=\"M0,-7 L6.06,3.5 H-6.06 Z M0,7 L6.06,-3.5 H-6.06 Z\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></g></svg>"
   },
   {
    "aliases": [
@@ -4979,12 +4979,12 @@
    "group": "religion",
    "appValue": "Religion.ISLAM",
    "meaning": "The person's religion or faith is Muslim.",
-   "drawing": "A small badge beside the symbol showing ☪. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a crescent and star. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">☪</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><path d=\"M2.6,-5.2 A6.3,6.3 0 1 0 2.6,5.2 A5,5 0 1 1 2.6,-5.2 Z\" fill=\"#0f172a\"/><path d=\"M5,-2.3 L5.6,-0.6 L7.4,-0.6 L5.9,0.4 L6.5,2.1 L5,1.1 L3.5,2.1 L4.1,0.4 L2.6,-0.6 L4.4,-0.6 Z\" fill=\"#0f172a\"/></g></svg>"
   },
   {
    "aliases": [
@@ -5002,12 +5002,12 @@
    "group": "religion",
    "appValue": "Religion.BUDDHISM",
    "meaning": "The person's religion or faith is Buddhist.",
-   "drawing": "A small badge beside the symbol showing ☸. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a Dharma wheel. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">☸</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle r=\"6\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle r=\"1.7\" fill=\"#0f172a\"/><path d=\"M0,-6 V6 M-6,0 H6 M-4.24,-4.24 L4.24,4.24 M-4.24,4.24 L4.24,-4.24\" stroke=\"#0f172a\" stroke-width=\"1\"/></g></svg>"
   },
   {
    "aliases": [
@@ -5025,12 +5025,12 @@
    "group": "religion",
    "appValue": "Religion.HINDUISM",
    "meaning": "The person's religion or faith is Hindu.",
-   "drawing": "A small badge beside the symbol showing ॐ. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing the letters HI. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">ॐ</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0f172a\">HI</text></g></svg>"
   },
   {
    "aliases": [
@@ -5048,12 +5048,12 @@
    "group": "religion",
    "appValue": "Religion.SIKHISM",
    "meaning": "The person's religion or faith is Sikh.",
-   "drawing": "A small badge beside the symbol showing ☬. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing the letters SK. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">☬</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0f172a\">SK</text></g></svg>"
   },
   {
    "aliases": [
@@ -5071,12 +5071,12 @@
    "group": "religion",
    "appValue": "Religion.SPIRITUAL",
    "meaning": "The person's religion or faith is Spiritual.",
-   "drawing": "A small badge beside the symbol showing ✦. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a four-point star. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">✦</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><path d=\"M0,-7.5 Q1.1,-1.1 7.5,0 Q1.1,1.1 0,7.5 Q-1.1,1.1 -7.5,0 Q-1.1,-1.1 0,-7.5 Z\" fill=\"#0f172a\"/></g></svg>"
   },
   {
    "aliases": [
@@ -5094,12 +5094,12 @@
    "group": "religion",
    "appValue": "Religion.NONE",
    "meaning": "The person's religion or faith is none.",
-   "drawing": "A small badge beside the symbol showing ○. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing an empty-set sign (a slashed circle). Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">○</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><circle r=\"4.8\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.6\"/><path d=\"M-6,6 L6,-6\" stroke=\"#0f172a\" stroke-width=\"1.6\"/></g></svg>"
   },
   {
    "aliases": [
@@ -5117,12 +5117,12 @@
    "group": "religion",
    "appValue": "Religion.OTHER",
    "meaning": "The person's religion or faith is Other.",
-   "drawing": "A small badge beside the symbol showing ?. Several faiths show together, the main one first.",
+   "drawing": "A small round badge at the lower right of the symbol showing a question mark. Several faiths show together, the main one first.",
    "whenToUse": "Spiritual and cultural genograms, interfaith families and conversions.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0f172a\">?</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4.32\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0f172a\">?</text></g></svg>"
   },
   {
    "aliases": [
@@ -5140,11 +5140,11 @@
    "group": "religion",
    "appValue": "PersonNode.religionNonPracticing",
    "meaning": "A lapsed or cultural affiliation with the faith.",
-   "drawing": "The religion badge with a dashed ring and \"(non-practicing)\" in the label.",
+   "drawing": "The person's religion badge drawn with a dashed grey ring, and \"(non-practicing)\" in the label. Shown here with an empty badge, since it applies to any faith.",
    "whenToUse": "People raised in a faith who no longer practise it.",
    "notation": "extended",
    "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"2.5 2\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"9\" font-family=\"sans-serif\" fill=\"#0f172a\">✝</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 48 48\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"30\" height=\"30\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(8.5,8.5) scale(1.3)\"><circle r=\"11\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"3 2.2\"/><circle r=\"5.5\" fill=\"#e2e8f0\"/></g></svg>"
   },
   {
    "aliases": [
@@ -5289,7 +5289,6 @@
   {
    "aliases": [
     "no formal education",
-    "—",
     "education level",
     "degree"
    ],
@@ -5305,16 +5304,17 @@
    "group": "education",
    "appValue": "EducationLevel.NO_FORMAL",
    "meaning": "Highest education: no formal education.",
-   "drawing": "A small round badge reading \"—\" in #94a3b8, beside the symbol.",
+   "drawing": "A small rounded badge with a short dash (outline and dash in #64748b) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#94a3b8\">—</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-11.5\" y=\"-7.5\" width=\"23\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#64748b\" stroke-width=\"1.6\"/><path d=\"M-5,0 H5\" stroke=\"#64748b\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></g></svg>"
   },
   {
    "aliases": [
     "primary / elementary",
+    "pri",
     "k5",
     "education level",
     "degree"
@@ -5331,12 +5331,12 @@
    "group": "education",
    "appValue": "EducationLevel.PRIMARY",
    "meaning": "Highest education: primary / elementary.",
-   "drawing": "A small round badge reading \"K5\" in #f97316, beside the symbol.",
+   "drawing": "A small rounded badge reading \"PRI\" (outline and text in #c2410c) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#f97316\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#f97316\">K5</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-15\" y=\"-7.5\" width=\"30\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#c2410c\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#c2410c\">PRI</text></g></svg>"
   },
   {
    "aliases": [
@@ -5357,12 +5357,12 @@
    "group": "education",
    "appValue": "EducationLevel.SECONDARY",
    "meaning": "Highest education: secondary / high school.",
-   "drawing": "A small round badge reading \"HS\" in #3b82f6, beside the symbol.",
+   "drawing": "A small rounded badge reading \"HS\" (outline and text in #1d4ed8) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#3b82f6\">HS</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-11.5\" y=\"-7.5\" width=\"23\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.42\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#1d4ed8\">HS</text></g></svg>"
   },
   {
    "aliases": [
@@ -5383,12 +5383,12 @@
    "group": "education",
    "appValue": "EducationLevel.TRADE_VOCATIONAL",
    "meaning": "Highest education: trade / vocational.",
-   "drawing": "A small round badge reading \"VOC\" in #d97706, beside the symbol.",
+   "drawing": "A small rounded badge reading \"VOC\" (outline and text in #b45309) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"7\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#d97706\">VOC</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-15\" y=\"-7.5\" width=\"30\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#b45309\">VOC</text></g></svg>"
   },
   {
    "aliases": [
@@ -5409,12 +5409,12 @@
    "group": "education",
    "appValue": "EducationLevel.SOME_COLLEGE",
    "meaning": "Highest education: some college.",
-   "drawing": "A small round badge reading \"SC\" in #0891b2, beside the symbol.",
+   "drawing": "A small rounded badge reading \"SC\" (outline and text in #0e7490) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#0891b2\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#0891b2\">SC</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-11.5\" y=\"-7.5\" width=\"23\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#0e7490\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.42\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#0e7490\">SC</text></g></svg>"
   },
   {
    "aliases": [
@@ -5435,12 +5435,12 @@
    "group": "education",
    "appValue": "EducationLevel.ASSOCIATE",
    "meaning": "Highest education: associate's degree.",
-   "drawing": "A small round badge reading \"AA\" in #059669, beside the symbol.",
+   "drawing": "A small rounded badge reading \"AA\" (outline and text in #047857) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#059669\">AA</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-11.5\" y=\"-7.5\" width=\"23\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#047857\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.42\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#047857\">AA</text></g></svg>"
   },
   {
    "aliases": [
@@ -5461,12 +5461,12 @@
    "group": "education",
    "appValue": "EducationLevel.BACHELOR",
    "meaning": "Highest education: bachelor's degree.",
-   "drawing": "A small round badge reading \"BA\" in #4f46e5, beside the symbol.",
+   "drawing": "A small rounded badge reading \"BA\" (outline and text in #4338ca) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#4f46e5\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#4f46e5\">BA</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-11.5\" y=\"-7.5\" width=\"23\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#4338ca\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.42\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#4338ca\">BA</text></g></svg>"
   },
   {
    "aliases": [
@@ -5487,12 +5487,12 @@
    "group": "education",
    "appValue": "EducationLevel.MASTER",
    "meaning": "Highest education: master's degree.",
-   "drawing": "A small round badge reading \"MA\" in #7c3aed, beside the symbol.",
+   "drawing": "A small rounded badge reading \"MA\" (outline and text in #6d28d9) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#7c3aed\">MA</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-11.5\" y=\"-7.5\" width=\"23\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#6d28d9\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.42\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#6d28d9\">MA</text></g></svg>"
   },
   {
    "aliases": [
@@ -5513,12 +5513,12 @@
    "group": "education",
    "appValue": "EducationLevel.DOCTORATE",
    "meaning": "Highest education: doctorate / phd.",
-   "drawing": "A small round badge reading \"PhD\" in #9333ea, beside the symbol.",
+   "drawing": "A small rounded badge reading \"PhD\" (outline and text in #7e22ce) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#9333ea\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"7\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#9333ea\">PhD</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-15\" y=\"-7.5\" width=\"30\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#7e22ce\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#7e22ce\">PhD</text></g></svg>"
   },
   {
    "aliases": [
@@ -5539,12 +5539,12 @@
    "group": "education",
    "appValue": "EducationLevel.PROFESSIONAL",
    "meaning": "Highest education: professional degree (md/jd).",
-   "drawing": "A small round badge reading \"PRO\" in #be123c, beside the symbol.",
+   "drawing": "A small rounded badge reading \"PRO\" (outline and text in #be123c) at the upper right of the symbol.",
    "whenToUse": "Career and education genograms, first-generation students.",
    "notation": "extended",
    "counted": true,
    "url": "https://genogramai.com/guide/genogram-symbols#education-level",
-   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 54 54\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(18,18)\"><circle r=\"9\" fill=\"#fff\" stroke=\"#be123c\" stroke-width=\"1.5\"/><text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"7\" font-weight=\"bold\" font-family=\"sans-serif\" fill=\"#be123c\">PRO</text></g></svg>"
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -26 52 52\" width=\"48\" height=\"48\"><rect x=\"-20\" y=\"-8\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"2\"/><g transform=\"translate(5,-13) scale(1.25)\"><rect x=\"-15\" y=\"-7.5\" width=\"30\" height=\"15\" rx=\"7.5\" fill=\"#fff\" stroke=\"#be123c\" stroke-width=\"1.6\"/><text x=\"0\" y=\"3.24\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" font-family=\"Arial, Helvetica, sans-serif\" fill=\"#be123c\">PRO</text></g></svg>"
   },
   {
    "aliases": [

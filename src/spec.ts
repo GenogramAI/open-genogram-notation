@@ -105,6 +105,7 @@ export const VERSIONING = [
 
 export const CHANGELOG = [
   { version: '1.0', date: NOTATION_DATE, notes: `First public release: ${SYMBOL_LIST.length} symbol ids in 17 categories, Core and Extended conformance levels, layout, accessibility and key rules, Genogram JSON 1.0 with a JSON Schema, ${LINT_RULES.length} conformance checks, reference renderer and MCP tools (render_genogram, validate_genogram).` },
+  { version: '1.0.1', date: '2026-12-03', notes: 'Symbol drawing fixes, no id or meaning changes. Religion badges are now vector marks or short letters instead of Unicode glyphs, larger, and distinct per id (Catholic no longer repeats the Christian cross; non-practicing no longer shows a cross). Education badges are larger pills; primary is PRI instead of the US-only K5. Classic recovery and remission lines are bold cased bars, suspected stripes are heavier, and the suspected quadrant has a dashed outline, so every medical variant reads in greyscale. The immigration squiggle is a vector path.' },
 ];
 
 /** Classic convention names where they differ from the editor's label (descriptive use only). */

@@ -144,6 +144,7 @@ Dates are "YYYY", "YYYY-MM" or "YYYY-MM-DD" with an optional qualifier (about, b
 ### Changelog
 
 - **1.0** (2026-12-03): First public release: 177 symbol ids in 17 categories, Core and Extended conformance levels, layout, accessibility and key rules, Genogram JSON 1.0 with a JSON Schema, 23 conformance checks, reference renderer and MCP tools (render_genogram, validate_genogram).
+- **1.0.1** (2026-12-03): Symbol drawing fixes, no id or meaning changes. Religion badges are now vector marks or short letters instead of Unicode glyphs, larger, and distinct per id (Catholic no longer repeats the Christian cross; non-practicing no longer shows a cross). Education badges are larger pills; primary is PRI instead of the US-only K5. Classic recovery and remission lines are bold cased bars, suspected stripes are heavier, and the suspected quadrant has a dashed outline, so every medical variant reads in greyscale. The immigration squiggle is a vector path.
 
 ## 9. Crosswalk
 

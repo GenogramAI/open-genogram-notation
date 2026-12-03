@@ -1,6 +1,6 @@
 {
   "name": "genogram-notation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open Genogram Notation 1.0: genogram symbol dataset, Genogram JSON schema, validator and reference SVG renderer.",
   "type": "module",
   "license": "MIT AND CC-BY-4.0",
