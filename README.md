@@ -53,6 +53,7 @@ Draw these online for free in the [GenogramAI free genogram maker](https://genog
 | `symbols/<category>/<id>.svg` | One SVG per symbol | CC BY 4.0 |
 | `sprite/open-genogram-notation-sprite.svg` | All symbols as one SVG sprite (`#ogn-<id>`) | CC BY 4.0 |
 | `drawio/open-genogram-notation.drawio.xml` | diagrams.net / draw.io shape library | CC BY 4.0 |
+| `excalidraw/open-genogram-notation.excalidrawlib` | Excalidraw library: 31 core symbols as native shapes (built by `scripts/excalidraw-library.py`) | CC BY 4.0 |
 | `examples/*.json` | Example genograms in Genogram JSON | CC BY 4.0 |
 | `src/` | TypeScript: types, schema, validator, layout, renderer | MIT |
 
@@ -64,6 +65,7 @@ Draw these online for free in the [GenogramAI free genogram maker](https://genog
 - **SVG sprite:** `<svg width="48" height="48"><use href="open-genogram-notation-sprite.svg#ogn-person-female"/></svg>`
 - **draw.io / diagrams.net:** File > Open Library from > URL, and paste
   `https://genogramai.com/downloads/open-genogram-notation/open-genogram-notation.drawio.xml`
+- **Excalidraw:** open the library panel, choose Open, and pick `excalidraw/open-genogram-notation.excalidrawlib`.
 
 ### Validate and render a genogram (Node.js 20.10+)
 
@@ -109,6 +111,16 @@ See [SPEC.md](SPEC.md) and [schema/genogram-v1.json](schema/genogram-v1.json) fo
 ### From an AI assistant
 
 Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, ChatGPT, Cursor and others). It serves the symbols, the drawing rules, this spec and the schema, and can validate and render Genogram JSON.
+
+## Where to find it
+
+| Place | What | Status |
+|---|---|---|
+| [JSON Schema Store](https://www.schemastore.org) | Genogram JSON schema for `*.genogram.json` files (VS Code, JetBrains and other editors) | [submitted](https://github.com/SchemaStore/schemastore/pull/6802) |
+| [draw.io libraries](https://github.com/jgraph/drawio-libs) | Link to the draw.io shape library | [submitted](https://github.com/jgraph/drawio-libs/pull/34) |
+| [Excalidraw libraries](https://libraries.excalidraw.com) | Excalidraw library of 31 core symbols | [submitted](https://github.com/excalidraw/excalidraw-libraries/pull/3056) |
+| [Mermaid](https://github.com/mermaid-js/mermaid) | Notation reference for the requested pedigree / family diagram type | [discussion](https://github.com/mermaid-js/mermaid/issues/1589) |
+| [genogramai.com/notation](https://genogramai.com/notation) | Spec, downloads and MCP server | live |
 
 ## How to cite
 
