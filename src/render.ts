@@ -14,14 +14,17 @@ import { layoutGenogram, H, type Layout, type Family } from './layout.js';
 import { symbolsUsedBy } from './validate.js';
 import * as LS from './app/lineStyles.js';
 import { classicMarks, wedgePath, stripePatternSvg, isSubstanceCategory } from './app/medicalShading.js';
-import { religionBadge, educationBadge, squiggle, recoveryLineSvg, SUSPECTED_STRIPE, quadrantSuspectedOutline } from './marks.js';
+import { religionBadge, educationBadge, socialScale, squiggle, recoveryLineSvg, EDUCATION, BADGE_OFFSET } from './marks.js';
+import { HERITAGE_PATTERNS } from './app/canvasMarks.js';
+import { BIRTH_PAIR_DASH } from './app/lineStyles.js';
 import { archPath, diamondPath, petDash, deceasedMarks, ORIENTATION_TRIANGLE } from './app/symbolGlyphs.js';
 
 const INK = '#0f172a';
 const TEXT = '#1e293b';
 const MUTED = '#64748b';
 const FONT = 'Inter, Helvetica, Arial, sans-serif';
-const LOSSES = new Set(['status-pregnancy', 'status-miscarriage', 'status-abortion', 'status-stillbirth']);
+// Pregnancy is drawn as a full-size person-like triangle (as on the canvas); the other losses are small marks.
+const LOSSES = new Set(['status-miscarriage', 'status-abortion', 'status-stillbirth']);
 
 export interface RenderOptions {
   /** Draw the key (default: doc.legend.show, else true). */
@@ -45,13 +48,16 @@ function coupleKey(id: string): string {
 const emoKey = (id: string) => (id === 'emotional-connected' ? 'NONE' : appValue(id));
 const childKey = (id: string) => appValue(id) || 'BIOLOGICAL';
 
-type Shape = 'square' | 'circle' | 'diamond' | 'arch' | 'pet';
+type Shape = 'square' | 'circle' | 'diamond' | 'arch' | 'pet' | 'triangle';
 const shapeOf = (symbol: string): Shape =>
   symbol === 'person-male' || symbol === 'person-trans-male' ? 'square'
     : symbol === 'person-female' || symbol === 'person-trans-female' || symbol === 'person-intersex' ? 'circle'
       : symbol === 'person-nonbinary' ? 'arch' : symbol === 'person-pet' ? 'pet' : 'diamond';
-const DIAMOND_H = H * 13 / 18 * Math.SQRT2 / Math.SQRT2; // unknown/other: a square of half-side 14.4 turned 45 degrees
-const PET_H = H * 15.5 / 18;
+// Unknown/other: a square of the standard size turned 45 degrees; pet: the same diamond, dotted (as on the canvas).
+const DIAMOND_H = H;
+const PET_H = H;
+/** Satellite birth parents are drawn small (familyLinks BIRTH_PARENT_HALF), labels at 0.8. */
+const BP_HALF = 11;
 function shapePath(shape: Shape, h = H): string {
   switch (shape) {
     case 'square': return `M ${-h} ${-h} H ${h} V ${h} H ${-h} Z`;
@@ -59,6 +65,7 @@ function shapePath(shape: Shape, h = H): string {
     case 'arch': return archPath(h);
     case 'pet': return diamondPath(PET_H * h / H);
     case 'diamond': return diamondPath(DIAMOND_H * h / H);
+    case 'triangle': return `M 0 ${-h} L ${h} ${h} L ${-h} ${h} Z`; // pregnancy: the canvas's full-size triangle
   }
 }
 
@@ -105,17 +112,50 @@ function wrap(text: string, max = 17, lines = 2): string[] {
   return out.map(l => (l.length > max + 3 ? l.slice(0, max + 2) + '…' : l));
 }
 
-const LOSS_SET = new Set(['status-pregnancy', 'status-miscarriage', 'status-abortion', 'status-stillbirth']);
-const extraText = (p: GPerson) => [...(p.conditions ?? []).map(c => c.label ? `${c.label}${c.status === 'recovery' ? ' (recovery)' : c.status === 'suspected' ? '?' : ''}` : ''), ...(p.heritage ?? []).map(h => h.label)].filter(Boolean).join(', ');
+const LOSS_SET = new Set(['status-miscarriage', 'status-abortion', 'status-stillbirth']);
+/** The editor's English enum text: GAY -> "Gay", UPPER_MIDDLE -> "Upper Middle" (GenogramCanvas formatEnum). */
+const formatEnum = (s: string) => s.toLowerCase().replace(/[_-]/g, ' ').split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const enumOf = (id: string) => (SYMBOL_BY_ID.get(id)?.appValue ?? '').split('.')[1] ?? '';
+/**
+ * The grey lines the editor prints under the name, in its order (GenogramCanvas textLines with the
+ * default label set): orientation, heritage labels, conditions (label, else the category name),
+ * education level, social class, religion (with "(non-practicing)").
+ */
+function subLines(p: GPerson): string[] {
+  const out: string[] = [];
+  if (p.orientation && p.orientation !== 'unknown') out.push(formatEnum(p.orientation));
+  const her = (p.heritage ?? []).map(h => h.label).filter(Boolean);
+  if (her.length) out.push(her.join(', '));
+  const med = (p.conditions ?? []).map(c => c.label || SYMBOL_BY_ID.get(c.type)?.name || '').filter(Boolean);
+  if (med.length) out.push(med.join(', '));
+  if (p.education && EDUCATION[p.education]) out.push(EDUCATION[p.education].label);
+  if (p.socialClass && enumOf(p.socialClass)) out.push(formatEnum(enumOf(p.socialClass)));
+  const rel = (p.religion ?? []).filter(r => SYMBOL_BY_ID.has(r.type));
+  if (rel.length) {
+    const relLabel = (r: { type: string; detail?: string }) => r.type === 'religion-other' ? (r.detail ? formatEnum(r.detail) : 'Other') : formatEnum(enumOf(r.type));
+    const held = rel.filter(r => r.type !== 'religion-none');
+    const text = held.length ? held.map(relLabel).join(' / ') : relLabel(rel[0]);
+    out.push(rel[0].practicing === false ? `${text} (non-practicing)` : text);
+  }
+  return out;
+}
+/** Label block under a person: name lines, date line, grey lines (each wrapped to two lines at most). */
+function labelLines(p: GPerson, doc: GenogramDoc): { text: string; kind: 'name' | 'date' | 'sub' }[] {
+  const lines: { text: string; kind: 'name' | 'date' | 'sub' }[] = wrap(personLabel(p)).map(text => ({ text, kind: 'name' as const }));
+  const dl = dateLine(p, doc.asOf);
+  if (dl) lines.push({ text: dl, kind: 'date' });
+  for (const t of subLines(p)) for (const l of wrap(t, 22, 2)) lines.push({ text: l, kind: 'sub' });
+  return lines;
+}
+const LINE_STEP = { name: 13, date: 12, sub: 12 } as const;
+/** Baseline of the first label line below a person's centre (the canvas puts it 18 below a 40px symbol). */
+const LABEL_Y = H + 18;
 /** How far below a person's centre their label block reaches (matches the label code). */
 function labelDepth(p: GPerson, doc: GenogramDoc): number {
-  if (LOSS_SET.has(p.status ?? '')) return 32;
-  let ly = H + 15 + (wrap(personLabel(p)).length - 1) * 13;
-  if (dateLine(p, doc.asOf)) ly += 12;
-  const ex = extraText(p);
-  if (ex) ly += wrap(ex, 22, 2).length * 11;
-  if (p.socialClass) ly += 12;
-  return ly + 2;
+  const lines = labelLines(p, doc);
+  let ly = LABEL_Y;
+  lines.forEach((l, i) => { if (i < lines.length - 1) ly += LINE_STEP[lines[i + 1].kind]; });
+  return ly + 4;
 }
 
 /** Closed polygon with rounded corners (orthogonal outlines). */
@@ -134,7 +174,6 @@ function roundedPath(pts: [number, number][], r: number): string {
   return d + 'Z';
 }
 
-const HERITAGE_TILE = (id: string) => (SYMBOL_BY_ID.get(id)?.svg.match(/<pattern[^>]*>([\s\S]*?)<\/pattern>/)?.[1]) ?? '';
 
 export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): RenderResult {
   const L: Layout = layoutGenogram(doc);
@@ -147,7 +186,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
   for (let g = 0; g < L.maxGen; g++) {
     const members = doc.people.filter(p => L.x.has(p.id) && L.gen.get(p.id) === g);
     const lab = Math.max(28, ...members.map(p => labelDepth(p, doc)));
-    rowY[g + 1] = rowY[g] + Math.max(128, lab + 16 + H + 34);
+    rowY[g + 1] = rowY[g] + Math.max(148, lab + 34 + H + 34);
   }
   const rowOf = (g: number) => rowY[g] ?? g * 150;
   const py = (id: string) => rowOf(L.gen.get(id)!) + TOP;
@@ -176,13 +215,11 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     const sameRow = L.gen.get(l) === L.gen.get(r);
     const level = sameRow ? between(l, r) : 1;
     let midX: number, lineY: number;
-    if (sameRow && level === 0) {
-      const len = xr - xl - 2 * H;
-      layers.structure.push(primsSvg(LS.coupleSamplePrims(key, { width: len, markScale: 1 }), xl + H, y));
-      midX = (xl + xr) / 2; lineY = y;
-    } else {
-      // Bypass: down from both partners, across below the people in between (rule L3).
-      lineY = Math.max(y, yr) + H + 12 + 10 * (level - 1);
+    {
+      // Couples are joined by a U, as in the GenogramAI editor: a leg down from each partner to a
+      // bar below their labels. People in between push the bar lower (rule L3).
+      const lab = Math.max(labelDepth(people.get(l)!, doc), labelDepth(people.get(r)!, doc));
+      lineY = Math.max(y, yr) + Math.max(H + 12, lab + 14) + 8 * level;
       const strand = (x1: number, y1: number, x2: number, y2: number) =>
         `<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" stroke="${base.color}" stroke-width="${base.width}"${base.dash ? ` stroke-dasharray="${base.dash}"` : ''}/>`;
       layers.structure.push(strand(xl, y + H, xl, lineY), strand(xr, yr + H, xr, lineY));
@@ -203,13 +240,14 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
       dropOf.set(fam.key, { x: dx, y: lineY });
     }
     // Dates on the line (rule L4).
-    const ABBR: Record<string, string> = { married: 'm.', separated: 's.', divorced: 'd.', reconciled: 'rec.', remarried: 'rem.', widowed: 'wid.', affair_start: 'aff.', affair_end: 'aff. end' };
-    const parts = (u?.events ?? []).filter(e => e.date).map(e => `${ABBR[e.type] ?? e.type} ${yearOf(e.date)}`);
-    const text = [parts.join(', '), u?.label].filter(Boolean).join(' · ');
+    const ABBR: Record<string, string> = { married: 'm', separated: 's', divorced: 'd', reconciled: 'rec', remarried: 'rem', widowed: 'wid', affair_start: 'aff', affair_end: 'aff end' };
+    const parts = (u?.events ?? []).filter(e => e.date).map(e => `${ABBR[e.type] ?? e.type} ${String(yearOf(e.date)).slice(-2)}`);
+    const text = [parts.join(' · '), u?.label].filter(Boolean).join(' · ');
     if (text) {
-      const avail = (sameRow && level === 0 ? xr - xl - 2 * H : xr - xl) - 6;
-      const fs = Math.max(8, Math.min(10.5, avail / (text.length * 0.56)));
-      layers.labels.push(`<text x="${f2(midX)}" y="${f2(lineY - 9)}" text-anchor="middle" font-size="${f2(fs)}" fill="${MUTED}" font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(text)}</text>`);
+      // A pill on the bar, to the right of the child drop and any separation/divorce marks.
+      const fs = 9.5, w = text.length * fs * 0.52 + 14;
+      const cx = Math.max(midX + w / 2 + (/DIVORC|SEPARAT/.test(key) ? 14 : 6), Math.min(xr - w / 2 - 4, midX + w / 2 + 8));
+      layers.labels.push(`<rect x="${f2(cx - w / 2)}" y="${f2(lineY - 8)}" width="${f2(w)}" height="16" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/><text x="${f2(cx)}" y="${f2(lineY + 3.4)}" text-anchor="middle" font-size="${fs}" fill="${MUTED}" font-family="${FONT}">${esc(text)}</text>`);
     }
   }
 
@@ -225,14 +263,6 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     if (home.length) {
       const childY = py(home[0]);
       const sibY = childY - H - 34;
-      if (f.pet) {
-        const st = LS.getCoupleLineStyle('PET_OWNER').strands[0];
-        for (const k of home) {
-          const kx = px(k), ky = py(k) - PET_H * Math.SQRT2;
-          layers.structure.push(`<path d="M ${f2(drop.x)} ${f2(drop.y)} V ${f2(sibY)} H ${f2(kx)} V ${f2(ky)}" fill="none" stroke="${st.color}" stroke-width="${st.width}" stroke-dasharray="${st.dash ?? '2,3'}"/>`);
-        }
-        continue;
-      }
       // Twins share one point on the sibship line (rule L6).
       const twinPoint = new Map<string, number>();
       const tgroups = new Map<string, string[]>();
@@ -251,7 +281,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
           layers.structure.push(`<line x1="${f2(tx)}" y1="${f2(ty)}" x2="${f2(kx)}" y2="${f2(top)}" stroke="${LS.LINE_INK}" stroke-width="1.5"/>`);
         }
         if (people.get(ks[0])?.twin?.type === 'twins-identical') {
-          const t = 0.45;
+          const t = 0.5;
           const a = ks[0], b = ks[ks.length - 1];
           const ax = tx + (px(a) - tx) * t, bx = tx + (px(b) - tx) * t, by = ty + (py(a) - H - ty) * t;
           layers.structure.push(`<line x1="${f2(ax)}" y1="${f2(by)}" x2="${f2(bx)}" y2="${f2(by)}" stroke="${LS.LINE_INK}" stroke-width="1.5"/>`);
@@ -260,12 +290,12 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
       for (const k of home) {
         if (twinPoint.has(k)) continue;
         const kx = px(k);
-        const top = py(k) - (isLoss(k) ? (people.get(k)!.status === 'status-pregnancy' ? 16 : 10) : H);
+        const top = py(k) - (isLoss(k) ? 10 : H);
         const len = top - sibY;
         const ct = childStyleOf(f, k);
         layers.structure.push(primsSvg(LS.childSamplePrims(childKey(ct) as any, { height: len, markScale: 1.2 }), kx, sibY + len / 2));
         immigrationMark(k, kx, sibY + len / 2);
-        livedWithMark(f, k, kx, sibY + len * 0.72);
+        livedWithMark(f, k, kx, sibY + 9);
       }
     }
     // A child laid out under another family: orthogonal line in this family's child style.
@@ -290,8 +320,9 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     if (!lw) return;
     const yy = (d?: string) => (d ? String(yearOf(d)).slice(2) : '');
     const t = `LW ${yy(lw.from)}${lw.to ? `–${yy(lw.to)}` : ''}`.trim();
-    const w = t.length * 4.6 + 8;
-    layers.labels.push(`<rect x="${f2(x - w / 2)}" y="${f2(y - 6)}" width="${f2(w)}" height="12" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="0.75"/><text x="${f2(x)}" y="${f2(y + 3)}" text-anchor="middle" font-size="7.5" font-weight="600" fill="#475569" font-family="${FONT}">${esc(t)}</text>`);
+    // A small white pill on the child's own line just under the sibship line, as the editor.
+    const w = Math.ceil(t.length * 8 * 0.58) + 8;
+    layers.labels.push(`<rect x="${f2(x - w / 2)}" y="${f2(y - 5.5)}" width="${f2(w)}" height="11" rx="3" fill="#fff" stroke="#e2e8f0" stroke-width="0.75"/><text x="${f2(x)}" y="${f2(y + 2.8)}" text-anchor="middle" font-size="8" font-weight="500" fill="#475569" font-family="${FONT}">${esc(t)}</text>`);
   }
   // Immigration for people with no parents on the chart: a short stub above the symbol.
   for (const p of doc.people) if (p.immigration && L.x.has(p.id) && !L.homeFamily.has(p.id)) {
@@ -309,10 +340,66 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     return Math.hypot(x1 + t * dx - o.x, y1 + t * dy - o.y) < o.r;
   });
   const lanes = new Map<string, number>();
-  const partnerEmoY = (y: number, lane: number) => y - H - 24 - lane * 10;
   const partnerPairs = new Set(L.partnerships.map(p => [p.a, p.b].sort().join('|')));
+  const satellites = L.satellites;
+  const sym = (id: string) => (satellites.has(id) ? BP_HALF : isLoss(id) ? 12 : H);
+  const STRUCT_LINKS = new Set(['link-pet-owner', 'link-sibling', 'link-birth-parents']);
+  // Pet: a dotted line from the owner straight to the pet beside them.
   for (const r of doc.relationships ?? []) {
-    if (r.type === 'link-pet-owner' || !L.x.has(r.from) || !L.x.has(r.to) || r.from === r.to) continue;
+    if (r.type !== 'link-pet-owner' || !L.x.has(r.from) || !L.x.has(r.to) || r.from === r.to) continue;
+    const st = LS.getCoupleLineStyle('PET_OWNER').strands[0];
+    const ax = px(r.from), ay = py(r.from), bx = px(r.to), by = py(r.to);
+    const len = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / len, uy = (by - ay) / len;
+    const ta = people.get(r.from)?.symbol === 'person-pet' ? PET_H * Math.SQRT2 : H, tb = people.get(r.to)?.symbol === 'person-pet' ? PET_H * Math.SQRT2 : H;
+    layers.structure.push(`<line x1="${f2(ax + ux * ta)}" y1="${f2(ay + uy * ta)}" x2="${f2(bx - ux * tb)}" y2="${f2(by - uy * tb)}" stroke="${st.color}" stroke-width="${st.width}" stroke-dasharray="${st.dash ?? '2,3'}"/>`);
+  }
+  // Sibling bracket (parentless siblings): a bar 45 above the higher symbol's top, with a leg down to each.
+  for (const r of doc.relationships ?? []) {
+    if (r.type !== 'link-sibling' || !L.x.has(r.from) || !L.x.has(r.to) || r.from === r.to) continue;
+    const st = LS.getCoupleLineStyle('SIBLING').strands[0];
+    const ax = px(r.from), ay = py(r.from) - sym(r.from), bx = px(r.to), by = py(r.to) - sym(r.to);
+    const barY = Math.min(py(r.from), py(r.to)) - H - 45;
+    layers.structure.push(`<path d="M ${f2(ax)} ${f2(ay)} L ${f2(ax)} ${f2(barY)} L ${f2(bx)} ${f2(barY)} L ${f2(bx)} ${f2(by)}" fill="none" stroke="${st.color}" stroke-width="${st.width}"/>`);
+  }
+  // Birth parents (familyLinks P12, canvas BIRTH_PARENT geometry): two birth parents get a short leg
+  // down from each and a dashed line between them, and a thin curve runs from its middle into the
+  // child's side; one birth parent's curve leaves from the side of their symbol facing the child.
+  {
+    const byChild = new Map<string, string[]>();
+    for (const r of doc.relationships ?? []) {
+      if (r.type !== 'link-birth-parents' || !L.x.has(r.from) || !L.x.has(r.to) || r.from === r.to) continue;
+      const a = byChild.get(r.to) ?? []; if (!a.includes(r.from)) a.push(r.from); byChild.set(r.to, a);
+    }
+    const ink = LS.LINE_INK;
+    for (const [child, bps] of byChild) {
+      const pair = [...bps].sort((a, b) => px(a) - px(b) || a.localeCompare(b));
+      const cx = px(child), cy = py(child), rC = sym(child);
+      let ax: number, ay: number;
+      if (pair.length >= 2) {
+        const barY = Math.max(...pair.map(b => py(b) + sym(b))) + 7;
+        ax = (px(pair[0]) + px(pair[pair.length - 1])) / 2; ay = barY;
+        for (const b of pair) layers.structure.push(`<path d="M ${f2(px(b))} ${f2(py(b) + sym(b))} L ${f2(px(b))} ${f2(barY)}" stroke="${ink}" stroke-width="1.25" fill="none"/>`);
+        layers.structure.push(`<path d="M ${f2(px(pair[0]))} ${f2(barY)} L ${f2(px(pair[pair.length - 1]))} ${f2(barY)}" stroke="${ink}" stroke-width="1.25" stroke-dasharray="${BIRTH_PAIR_DASH}" fill="none"/>`);
+      } else { ax = px(pair[0]); ay = py(pair[0]); }
+      const dir = ax >= cx ? 1 : -1;
+      const ex = cx + dir * (rC + 1), ey = cy;
+      const k2 = Math.max(14, Math.abs(ax - ex) * 0.55);
+      const blocked = [...L.x.keys()].some(n => n !== child && !pair.includes(n) && Math.abs(py(n) - cy) < 34 && (dir > 0 ? px(n) > cx + 4 && px(n) < ax - 4 : px(n) < cx - 4 && px(n) > ax + 4));
+      let d: string;
+      if (pair.length >= 2) {
+        if (blocked) { const tx = cx + dir * rC * 0.72, ty = cy - rC * 0.72; d = `M ${f2(ax)} ${f2(ay)} C ${f2(ax)} ${f2(ay + 30)} ${f2(tx + dir * 26)} ${f2(ty - 34)} ${f2(tx)} ${f2(ty)}`; }
+        else { const k = ey > ay ? Math.max(18, (ey - ay) * 0.7) : 18; d = `M ${f2(ax)} ${f2(ay)} C ${f2(ax)} ${f2(ay + k)} ${f2(ex + dir * k2)} ${f2(ey)} ${f2(ex)} ${f2(ey)}`; }
+      } else {
+        const b = pair[0], sx = px(b) - dir * (sym(b) + 1), sy = py(b);
+        const k1 = Math.max(14, Math.abs(sx - ex) * 0.45);
+        if (blocked) { const tx = cx + dir * rC * 0.72, ty = cy - rC * 0.72; d = `M ${f2(sx)} ${f2(sy)} C ${f2(sx - dir * k1)} ${f2(sy)} ${f2(tx + dir * 12)} ${f2(ty - 26)} ${f2(tx)} ${f2(ty)}`; }
+        else d = `M ${f2(sx)} ${f2(sy)} C ${f2(sx - dir * k1)} ${f2(sy)} ${f2(ex + dir * k2)} ${f2(ey)} ${f2(ex)} ${f2(ey)}`;
+      }
+      layers.structure.push(`<path d="${d}" stroke="${ink}" stroke-width="1.25" fill="none" stroke-linecap="round"/>`);
+    }
+  }
+  for (const r of doc.relationships ?? []) {
+    if (STRUCT_LINKS.has(r.type) || !L.x.has(r.from) || !L.x.has(r.to) || r.from === r.to) continue;
     const pair = [r.from, r.to].sort().join('|');
     const lane = lanes.get(pair) ?? 0; lanes.set(pair, lane + 1);
     const ax = px(r.from), ay = py(r.from), bx = px(r.to), by = py(r.to);
@@ -322,7 +409,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     const laneOff = (lane === 0 ? 0 : (lane % 2 ? 1 : -1) * Math.ceil(lane / 2) * 12) + (nearVertical ? 12 : 0);
     const isEmo = r.type.startsWith('emotional-');
     const key = isEmo ? emoKey(r.type) : '';
-    const trim = H + 6;
+    const trim = H + 1; // the editor runs relationship lines to the symbol outline
     const draw = (pts: [number, number][]) => {
       const segs = pts.length - 1;
       for (let i = 0; i < segs; i++) {
@@ -333,7 +420,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
           const k = segs === 1 ? key : emoVariant(key, i === Math.floor(segs / 2), i === segs - 1);
           layers.emotional.push(primsSvg(LS.emotionalSamplePrims(k as any, { width: len, markScale: 1 }), x1, y1, ang));
         } else {
-          const ck = r.type === 'link-sibling' ? 'OTHER_ASSOCIATION' : appValue(r.type);
+          const ck = appValue(r.type);
           layers.emotional.push(primsSvg(LS.coupleSamplePrims(ck, { width: len, markScale: 1 }), x1, y1, ang));
         }
       }
@@ -341,15 +428,9 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     const s: [number, number] = [ax + ux * trim + nx * laneOff, ay + uy * trim + ny * laneOff];
     const e: [number, number] = [bx - ux * trim + nx * laneOff, by - uy * trim + ny * laneOff];
     const partnersSameRow = partnerPairs.has(pair) && Math.abs(ay - by) < 1;
-    if (partnersSameRow) {
-      // Partners: a U over the couple. It rises from the top of each symbol (beside the parent
-      // drop line at the centre), and the emotional pattern runs straight across between them.
-      const dir = bx > ax ? 1 : -1, o = H * 0.5 + lane * 6;
-      const yy = partnerEmoY(ay, lane);
-      const x1 = ax + dir * o, x2 = bx - dir * o;
-      const stroke = isEmo ? LS.getEmotionalLineStyle(key).accent : INK;
-      for (const x of [x1, x2]) layers.emotional.push(`<line x1="${f2(x)}" y1="${f2(ay - H - 2)}" x2="${f2(x)}" y2="${f2(yy)}" stroke="${stroke}" stroke-width="1.5"/>`);
-      draw([[x1, yy], [x2, yy]]);
+    if (partnersSameRow && !segHits(s[0], s[1], e[0], e[1], [r.from, r.to])) {
+      // Partners: the couple line is a U below them, so the emotional line runs straight across.
+      draw([s, e]);
     } else if (Math.abs(ay - by) < 1 && segHits(s[0], s[1], e[0], e[1], [r.from, r.to])) {
       // Same row with people in between: a straight line along the row would read as a partner
       // line, so it drops below the labels, runs across and comes back up.
@@ -357,7 +438,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
       const depth = Math.max(...row.map(id => labelDepth(people.get(id)!, doc))) + 18 + Math.abs(laneOff);
       const yy = ay + depth, dir = bx > ax ? 1 : -1;
       // Leave each symbol from its side and go down clear of its label block.
-      const half = (id: string) => { const p = people.get(id)!; return Math.max(H, ...wrap(personLabel(p)).map(l => l.length * 3.5), dateLine(p, doc.asOf).length * 3, ...wrap(extraText(p), 22, 2).map(l => l.length * 2.6)) + 8; };
+      const half = (id: string) => { const p = people.get(id)!; return Math.max(H, ...labelLines(p, doc).map(l => l.text.length * (l.kind === 'name' ? 3.5 : 2.9))) + 8; };
       const ha = half(r.from), hb = half(r.to);
       draw([[ax + dir * (H + 3), ay + 6], [ax + dir * ha, ay + 14], [ax + dir * ha, yy], [bx - dir * hb, yy], [bx - dir * hb, by + 14], [bx - dir * (H + 3), by + 6]]);
     } else {
@@ -366,7 +447,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     }
     if (r.label) {
       const t0 = partnersSameRow ? 0.5 : 0.36;
-      const mx = ax + (bx - ax) * t0 + nx * laneOff, my = (partnersSameRow ? partnerEmoY(ay, lane) - 11 : ay + (by - ay) * t0 + ny * laneOff);
+      const mx = ax + (bx - ax) * t0 + nx * laneOff, my = (partnersSameRow ? ay - 12 + laneOff : ay + (by - ay) * t0 + ny * laneOff);
       const w = r.label.length * 5.1 + 10;
       layers.labels.push(`<rect x="${f2(mx - w / 2)}" y="${f2(my - 8)}" width="${f2(w)}" height="14" rx="7" fill="#fff" fill-opacity="0.95"/><text x="${f2(mx)}" y="${f2(my + 3)}" text-anchor="middle" font-size="9.5" font-style="italic" fill="${MUTED}" font-family="${FONT}">${esc(r.label)}</text>`);
     }
@@ -433,53 +514,81 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
 
   // --------------------------------------------------------------- people ----
   const heritagePatterns = new Map<string, string>();
+  const heritagePattern = (type: string) => {
+    let pid = heritagePatterns.get(type);
+    if (!pid) {
+      const t = HERITAGE_PATTERNS[enumOf(type)] ?? HERITAGE_PATTERNS.HORIZONTAL;
+      pid = nid('h'); heritagePatterns.set(type, pid);
+      defs.push(`<pattern id="${pid}" width="${t.width}" height="${t.height}" patternUnits="userSpaceOnUse">${t.body}</pattern>`);
+    }
+    return `url(#${pid})`;
+  };
   for (const p of doc.people) {
     if (!L.x.has(p.id)) continue;
     const x = px(p.id), y = py(p.id);
     const g: string[] = [];
     const status = p.status ?? 'status-alive';
-    if (LOSSES.has(status)) {
-      if (status === 'status-pregnancy') g.push(`<path d="M 0 -16 L 15 12 L -15 12 Z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`);
-      else if (status === 'status-miscarriage') g.push(`<circle cy="-2" r="7" fill="${INK}"/>`);
+    if (LOSS_SET.has(status)) {
+      if (status === 'status-miscarriage') g.push(`<circle cy="-2" r="7" fill="${INK}"/>`);
       else if (status === 'status-abortion') g.push(`<g stroke="${INK}" stroke-width="3" stroke-linecap="round"><line x1="-7" y1="-9" x2="7" y2="5"/><line x1="7" y1="-9" x2="-7" y2="5"/></g>`);
       else {
         const sh = shapeOf(p.symbol);
         g.push(`<path d="${shapePath(sh === 'pet' ? 'diamond' : sh, 10)}" fill="#fff" stroke="${INK}" stroke-width="2"/>`, `<g stroke="${INK}" stroke-width="1.5"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="6" y1="-6" x2="-6" y2="6"/></g>`);
       }
       layers.people.push(`<g transform="translate(${f2(x)},${f2(y)})">${g.join('')}</g>`);
-      const lab = [p.name ?? '', dateLine(p)].filter(Boolean).join(' ');
-      if (lab) layers.labels.push(`<text x="${f2(x)}" y="${f2(y + 28)}" text-anchor="middle" font-size="9.5" fill="${MUTED}" font-family="${FONT}">${esc(lab)}</text>`);
+    }
+    if (LOSS_SET.has(status)) {
+      // The editor labels losses like anyone else: same baseline and style as the full-size symbols beside them.
+      let ly = y + LABEL_Y;
+      labelLines(p, doc).forEach((l, i, all) => {
+        layers.labels.push(`<text x="${f2(x)}" y="${f2(ly)}" text-anchor="middle" ${l.kind === 'name' ? `font-size="11.5" font-weight="600" fill="${TEXT}"` : `font-size="10" fill="${MUTED}"`} font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${esc(l.text)}</text>`);
+        if (i < all.length - 1) ly += LINE_STEP[all[i + 1].kind];
+      });
       continue;
     }
-    const sh = shapeOf(p.symbol);
-    const path = shapePath(sh);
+    // Satellite birth parents are drawn small beside their child (familyLinks BIRTH_PARENT_HALF).
+    const sat = satellites.has(p.id);
+    const hh = sat ? BP_HALF : H;
+    const bs = hh / H; // badge scale, as GenogramCanvas badgeScale
+    /** Corner badge transform (GenogramCanvas badgeTransform): offset follows the corner, size floored at 0.7. */
+    const badgeT = (sx: number, sy: number) => bs === 1 ? `translate(${sx * BADGE_OFFSET},${sy * BADGE_OFFSET})`
+      : `translate(${f2(sx * BADGE_OFFSET * bs)},${f2(sy * BADGE_OFFSET * bs)}) scale(${f2(Math.min(1.15, Math.max(0.7, bs)))})`;
+    const sh: Shape = status === 'status-pregnancy' ? 'triangle' : shapeOf(p.symbol);
+    const path = shapePath(sh, hh);
     const clip = nid('c');
     defs.push(`<clipPath id="${clip}"><path d="${path}"/></clipPath>`);
     const isIndex = doc.indexPerson === p.id;
-    if (isIndex) g.push(`<path d="${shapePath(sh, H + 5)}" fill="none" stroke="#facc15" stroke-width="4"/>`);
+    if (isIndex) g.push(`<path d="${shapePath(sh, hh + 4)}" fill="none" stroke="#facc15" stroke-width="4"/>`);
     g.push(`<path d="${path}" fill="#fff"/>`);
-    // Heritage fills (vertical sections, one pattern each).
-    const her = p.heritage ?? [];
-    her.forEach((h, i) => {
-      let pid = heritagePatterns.get(h.type);
-      if (!pid) { pid = nid('h'); heritagePatterns.set(h.type, pid); defs.push(`<pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse">${HERITAGE_TILE(h.type)}</pattern>`); }
-      const w = (2 * H) / her.length;
-      g.push(`<rect x="${f2(-H + i * w)}" y="${-H - 2}" width="${f2(w)}" height="${2 * H + 4}" fill="url(#${pid})" clip-path="url(#${clip})"/>`);
-    });
-    // Medical shading (rule L11).
+    // Heritage fills (renderMultiPatternFill): one pattern fills the symbol, two split it left/right,
+    // three or more are pie sectors from 12 o'clock; slate dividers between them.
+    const her = (p.heritage ?? []).filter(h => SYMBOL_BY_ID.has(h.type));
+    if (her.length) {
+      const half = 30, body: string[] = [];
+      if (her.length === 1) body.push(`<rect x="${-half}" y="${-half}" width="${2 * half}" height="${2 * half}" fill="${heritagePattern(her[0].type)}"/>`);
+      else if (her.length === 2) body.push(`<rect x="${-half}" y="${-half}" width="${half}" height="${2 * half}" fill="${heritagePattern(her[0].type)}"/>`,
+        `<rect x="0" y="${-half}" width="${half}" height="${2 * half}" fill="${heritagePattern(her[1].type)}"/>`, `<line x1="0" y1="${-half}" x2="0" y2="${half}" stroke="#334155" stroke-width="1.5"/>`);
+      else {
+        const n = her.length, pt = (a: number) => [half * Math.cos(a * Math.PI / 180), half * Math.sin(a * Math.PI / 180)];
+        her.forEach((h, i) => { const [x1, y1] = pt(i * 360 / n - 90), [x2, y2] = pt((i + 1) * 360 / n - 90); body.push(`<path d="M 0 0 L ${f2(x1)} ${f2(y1)} A ${half} ${half} 0 0 1 ${f2(x2)} ${f2(y2)} Z" fill="${heritagePattern(h.type)}"/>`); });
+        her.forEach((_, i) => { const [x1, y1] = pt(i * 360 / n - 90); body.push(`<line x1="0" y1="0" x2="${f2(x1)}" y2="${f2(y1)}" stroke="#334155" stroke-width="1.5"/>`); });
+      }
+      g.push(`<g clip-path="url(#${clip})">${body.join('')}</g>`);
+    }
+    // Medical shading (rule L11), as renderMedicalSegments.
     const conds = p.conditions ?? [];
     if (conds.length) {
       const colorOf = (t: string) => (SYMBOL_BY_ID.get(t)?.style as any)?.color ?? '#64748b';
       const statusOf = (s?: string) => (s === 'recovery' ? 'RECOVERY' : s === 'suspected' ? 'SUSPECTED' : 'ACTIVE');
       if (medicalStyle === 'quadrants') {
-        const q = [[-H, -H], [0, -H], [-H, 0], [0, 0]];
-        conds.slice(0, 4).forEach((c, i) => {
-          let fill = colorOf(c.type), op = '';
+        // 1st condition top-left, then top-right, bottom-left, bottom-right; recovery striped, suspected at 30%.
+        const S = 30, q = [[-S, -S], [0, -S], [-S, 0], [0, 0]];
+        const body = conds.slice(0, 4).map((c, i) => {
+          let fill = colorOf(c.type);
           if (c.status === 'recovery') { const id = nid('q'); defs.push(`<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${fill}30"/><line x1="0" y1="0" x2="0" y2="6" stroke="${fill}" stroke-width="2.5"/></pattern>`); fill = `url(#${id})`; }
-          if (c.status === 'suspected') op = ' opacity="0.3"';
-          g.push(`<rect x="${q[i][0]}" y="${q[i][1]}" width="${H}" height="${H}" fill="${fill}"${op} clip-path="url(#${clip})"/>`);
-          if (c.status === 'suspected') g.push(`<g clip-path="url(#${clip})">${quadrantSuspectedOutline(q[i][0], q[i][1], H)}</g>`);
-        });
+          return `<rect x="${q[i][0]}" y="${q[i][1]}" width="${S}" height="${S}" fill="${fill}"${c.status === 'suspected' ? ' opacity="0.3"' : ''}/>`;
+        }).join('');
+        g.push(`<g clip-path="url(#${clip})"><g${sh === 'diamond' ? ' transform="rotate(45)"' : ''}>${body}</g></g>`);
       } else {
         const entries = conds.map(c => ({ color: colorOf(c.type), status: statusOf(c.status), isSubstance: isSubstanceCategory(appValue(c.type)) }));
         const marks = classicMarks(entries);
@@ -487,10 +596,10 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
         for (const m of marks) {
           if (m.kind === 'wedge') {
             let fill = m.entry.color;
-            if (m.striped) { const id = nid('s'); defs.push(stripePatternSvg(id, m.entry.color, SUSPECTED_STRIPE.size, SUSPECTED_STRIPE.width)); fill = `url(#${id})`; }
-            body.push(`<path d="${wedgePath(m.start, m.end, 60)}" fill="${fill}"/>`);
+            if (m.striped) { const id = nid('s'); defs.push(stripePatternSvg(id, m.entry.color)); fill = `url(#${id})`; }
+            body.push(`<path d="${wedgePath(m.start, m.end, Math.max(60, hh * 3))}" fill="${fill}"/>`);
           } else {
-            body.push(recoveryLineSvg(m.axis, m.entry.color, H));
+            body.push(recoveryLineSvg(m.axis, m.entry.color, hh));
           }
         }
         g.push(`<g clip-path="url(#${clip})">${body.join('')}</g>`);
@@ -499,50 +608,50 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     // Outline.
     const sw = isIndex ? 2.4 : 2;
     g.push(`<path d="${path}" fill="none" stroke="${INK}" stroke-width="${sw}"${sh === 'pet' ? ` stroke-dasharray="${petDash(sw)}"` : ''} stroke-linejoin="round"/>`);
-    if (p.symbol === 'person-trans-male') g.push(`<circle r="9" fill="none" stroke="${INK}" stroke-width="1.5"/>`);
-    if (p.symbol === 'person-trans-female') g.push(`<rect x="-8" y="-8" width="16" height="16" fill="none" stroke="${INK}" stroke-width="1.5"/>`);
-    if (p.symbol === 'person-intersex') g.push(`<line x1="0" y1="${-H}" x2="0" y2="${H}" stroke="${INK}" stroke-width="1.5"/>`);
-    // Orientation triangle.
+    if (sh !== 'triangle') {
+      if (p.symbol === 'person-trans-male') g.push(`<circle r="${f2(hh * 0.65)}" fill="none" stroke="${INK}" stroke-width="1.5"/>`);
+      if (p.symbol === 'person-trans-female') g.push(`<rect x="${f2(-hh / 2)}" y="${f2(-hh / 2)}" width="${hh}" height="${hh}" fill="none" stroke="${INK}" stroke-width="1.5"/>`);
+      if (p.symbol === 'person-intersex') g.push(`<line x1="0" y1="${-hh}" x2="0" y2="${hh}" stroke="${INK}" stroke-width="1.5"/>`);
+    }
+    // Orientation triangle (scales with the symbol, no floor).
     const or = p.orientation;
     const hasTri = !!or && or !== 'heterosexual';
+    const age = ageOf(p, doc.asOf);
+    const showAge = age !== undefined && p.symbol !== 'person-pet' && sh !== 'triangle';
     if (hasTri) {
-      g.push(`<path d="${ORIENTATION_TRIANGLE.path}" transform="scale(0.9)" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`);
-      if (or === 'asexual') g.push(`<circle cx="0" cy="${ORIENTATION_TRIANGLE.dotCy}" r="2.3" fill="${INK}"/>`);
+      const T = ORIENTATION_TRIANGLE;
+      let m = `<path d="${T.path}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+      if (or === 'asexual') m += `<circle cx="0" cy="${showAge ? 7.5 : T.dotCy + 2}" r="${showAge ? 1.6 : 2.5}" fill="${INK}"/>`;
+      if (or === 'unknown') m += `<text x="0" y="${showAge ? 10.5 : T.qY + 2.5}" text-anchor="middle" font-size="${showAge ? 6 : 10}" font-weight="bold" font-family="${FONT}" fill="${INK}">?</text>`;
+      g.push(bs === 1 ? m : `<g transform="scale(${f2(bs)})">${m}</g>`);
     }
     // Age inside, deceased X (rule L9).
-    const age = ageOf(p, doc.asOf);
     const deceased = status === 'status-deceased';
-    const showAge = age !== undefined && p.symbol !== 'person-pet';
-    if (deceased) {
-      const marks = deceasedMarks(sh === 'pet' ? 'diamond' : sh, sh === 'diamond' ? DIAMOND_H : H, showAge);
+    if (deceased && sh !== 'triangle') {
+      const marks = deceasedMarks(sh === 'pet' ? 'diamond' : sh, hh, showAge);
       g.push(`<g stroke="${INK}" stroke-width="2.2" stroke-linecap="round">${marks.map(([a, b, c, d]) => `<line x1="${f2(a)}" y1="${f2(b)}" x2="${f2(c)}" y2="${f2(d)}"/>`).join('')}</g>`);
     }
-    if (p.symbol === 'person-other' && !showAge) g.push(`<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="bold" font-family="${FONT}" fill="${INK}">?</text>`);
-    else if (or === 'unknown' && !showAge) g.push(`<text x="0" y="${ORIENTATION_TRIANGLE.qY + 2}" text-anchor="middle" font-size="10" font-weight="bold" font-family="${FONT}" fill="${INK}">?</text>`);
+    if (p.symbol === 'person-other' && sh === 'diamond' && !showAge) g.push(`<text x="0" y="${f2(hh * 0.25)}" text-anchor="middle" font-size="${sat ? 9 : 14}" font-weight="bold" font-family="${FONT}" fill="${INK}">?</text>`);
     if (showAge) {
-      const fs = hasTri ? ORIENTATION_TRIANGLE.ageFont : 13;
-      const ay = hasTri ? ORIENTATION_TRIANGLE.ageY + 1 : 4.5;
-      g.push(`<text x="0" y="${ay}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${TEXT}" font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="2.5">${age}</text>`);
+      const fs = hasTri ? ORIENTATION_TRIANGLE.ageFont * bs : sat ? 11 : 13;
+      const ay = hasTri ? (ORIENTATION_TRIANGLE.ageY + 1) * bs : 4.5 * bs;
+      g.push(`<text x="0" y="${f2(ay)}" text-anchor="middle" font-size="${f2(fs)}" font-weight="700" fill="${TEXT}" font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="2.5">${age}</text>`);
     }
-    // Badges: religion bottom-right, education top-right (from the dataset drawings).
-    const rel = p.religion?.[0];
-    if (rel) {
-      if (SYMBOL_BY_ID.has(rel.type)) g.push(`<g transform="translate(${H - 2},${H - 5})">${religionBadge(rel.type, rel.practicing !== false)}</g>`);
-    }
-    if (p.education) { const b = educationBadge(p.education); if (b) g.push(`<g transform="translate(${H - 2},${-H + 1})">${b}</g>`); }
+    // Corner badges, as the editor: religion top-left, social class bottom-left, education bottom-right.
+    const rels = (p.religion ?? []).map(r => r.type).filter(t => SYMBOL_BY_ID.has(t));
+    if (rels.length) { const b = religionBadge(rels, p.religion![0].practicing !== false); if (b) g.push(`<g transform="${badgeT(-1, -1)}">${b}</g>`); }
+    if (p.socialClass && SYMBOL_BY_ID.has(p.socialClass)) g.push(`<g transform="${badgeT(-1, 1)}">${socialScale(p.socialClass)}</g>`);
+    if (p.education) { const b = educationBadge(p.education); if (b) g.push(`<g transform="${badgeT(1, 1)}">${b}</g>`); }
     layers.people.push(`<g transform="translate(${f2(x)},${f2(y)})"><title>${esc(personLabel(p))}</title>${g.join('')}</g>`);
 
-    // Labels below.
-    let ly = y + H + 15;
-    for (const line of wrap(personLabel(p))) { layers.labels.push(`<text x="${f2(x)}" y="${f2(ly)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${TEXT}" font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${esc(line)}</text>`); ly += 13; }
-    const dl = dateLine(p, doc.asOf);
-    if (dl) { layers.labels.push(`<text x="${f2(x)}" y="${f2(ly)}" text-anchor="middle" font-size="10" fill="${MUTED}" font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${esc(dl)}</text>`); ly += 12; }
-    const extra = extraText(p);
-    if (extra) for (const line of wrap(extra, 22, 2)) { layers.labels.push(`<text x="${f2(x)}" y="${f2(ly)}" text-anchor="middle" font-size="9" fill="${MUTED}" font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${esc(line)}</text>`); ly += 11; }
-    if (p.socialClass) {
-      const n = ['social-class-poverty', 'social-class-working', 'social-class-middle', 'social-class-upper-middle', 'social-class-upper'].indexOf(p.socialClass) + 1;
-      layers.labels.push(`<text x="${f2(x)}" y="${f2(ly + 1)}" text-anchor="middle" font-size="10" font-weight="bold" font-family="${FONT}">${[1, 2, 3, 4, 5].map(i => `<tspan fill="${i <= n ? '#059669' : '#d1d5db'}">$</tspan>`).join('')}</text>`);
-    }
+    // Labels below: name, dates, then the editor's grey lines.
+    const k = sat ? 0.8 : 1;
+    let ly = y + (sat ? BP_HALF + 18 : LABEL_Y);
+    const style = { name: `font-size="${f2(11.5 * k)}" font-weight="600" fill="${TEXT}"`, date: `font-size="${f2(10 * k)}" fill="${MUTED}"`, sub: `font-size="${f2(10 * k)}" fill="${MUTED}"` };
+    labelLines(p, doc).forEach((l, i, all) => {
+      layers.labels.push(`<text x="${f2(x)}" y="${f2(ly)}" text-anchor="middle" ${style[l.kind]} font-family="${FONT}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${esc(l.text)}</text>`);
+      if (i < all.length - 1) ly += LINE_STEP[all[i + 1].kind] * k;
+    });
   }
 
   // ------------------------------------------------------------------ key ----

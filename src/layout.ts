@@ -9,7 +9,9 @@
  *     outward for more) and, below each partnership, the blocks of its children. Blocks are
  *     packed left to right with per-row contours (Reingold-Tilford style), so subtrees nest
  *     tightly without overlapping. Parents are centred over their sibship where possible.
- *  4. Families of origin of both partners (the classic hourglass): the paternal side is laid out
+ *  4. Attachments (as the editor places them): a pet sits on its owner's row beside the owner, and a
+ *     "satellite" birth parent (one whose only tie on the chart is this child) sits beside the child.
+ *  5. Families of origin of both partners (the classic hourglass): the paternal side is laid out
  *     first (left); a child who partners into another family on the chart moves to the end of
  *     their sibship nearest that partner (rule L2), and the other family follows on the right
  *     with its parents pulled toward that child.
@@ -30,7 +32,6 @@ export interface Family {
   key: string;
   parents: string[];              // 1 or 2 ids
   partnership?: number;           // index into doc.partnerships (or an implicit one)
-  pet?: boolean;                  // owner -> pets
   children: string[];             // laid out under this family, birth order
   allChildren: { id: string; type: string }[]; // every child linked to it
 }
@@ -41,6 +42,8 @@ export interface Layout {
   families: Family[];
   partnerships: Partnership[];
   homeFamily: Map<string, Family>;
+  /** Satellite birth parent id -> child id (drawn small beside the child). */
+  satellites: Map<string, string>;
   rowOf: (gen: number) => number;
   width: number; minX: number; maxX: number; maxGen: number;
 }
@@ -65,7 +68,7 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
   doc.people.forEach((p, i) => { if (!people.has(p.id)) { people.set(p.id, p); order.set(p.id, i); } });
   const ids = [...people.keys()];
   const isLoss = (id: string) => LOSSES.has(people.get(id)?.status ?? '');
-  const width = (id: string) => (isLoss(id) ? W_LOSS : W_PERSON);
+  const width = (id: string) => (isLoss(id) && people.get(id)?.status !== 'status-pregnancy' ? W_LOSS : W_PERSON);
 
   // ---------------------------------------------------------- partnerships ----
   const pkey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
@@ -86,11 +89,11 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
   // -------------------------------------------------------------- families ----
   const famByKey = new Map<string, Family>();
   const families: Family[] = [];
-  const family = (parents: string[], pet = false) => {
-    const key = (pet ? 'pet:' : '') + [...parents].sort().join('|');
+  const family = (parents: string[]) => {
+    const key = [...parents].sort().join('|');
     let f = famByKey.get(key);
     if (!f) {
-      f = { key, parents, children: [], allChildren: [], pet };
+      f = { key, parents, children: [], allChildren: [] };
       if (parents.length === 2) {
         let p = pByKey.get(pkey(parents[0], parents[1]));
         if (!p) { // a child of two people with no partnership (lint GN-301): draw an unknown-type line
@@ -111,14 +114,23 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
     f.allChildren.push({ id: c.child, type: c.type ?? 'child-biological' });
     if (!homeFamily.has(c.child)) homeFamily.set(c.child, f);
   }
+  // Attachments: anchor id -> people drawn beside it on its row (pets beside the owner, satellite
+  // birth parents beside the child).
+  const satellites = satelliteBirthParents(doc);
+  const attached = new Map<string, string>(); // attachment -> anchor
+  const attachments = new Map<string, string[]>();
+  const attach = (anchor: string, id: string) => {
+    if (attached.has(id) || homeFamily.has(id) || id === anchor || attached.get(anchor) === id) return;
+    attached.set(id, anchor); attachments.set(anchor, [...(attachments.get(anchor) ?? []), id]);
+  };
   for (const r of doc.relationships ?? []) {
     if (r.type !== 'link-pet-owner') continue;
     const [owner, pet] = people.get(r.to)?.symbol === 'person-pet' ? [r.from, r.to] : [r.to, r.from];
-    if (!people.has(owner) || !people.has(pet) || homeFamily.has(pet) || owner === pet) continue;
-    const f = family([owner], true);
-    f.allChildren.push({ id: pet, type: 'link-pet-owner' });
-    homeFamily.set(pet, f);
+    if (!people.has(owner) || !people.has(pet) || owner === pet) continue;
+    if ((doc.children ?? []).some(c => c.parents.includes(pet))) continue;
+    attach(owner, pet);
   }
+  for (const [bp, child] of satellites) if (people.has(child)) attach(child, bp);
   // Break ancestry loops (lint GN-302) so layout terminates: drop a home family that makes a child its own ancestor.
   const ancestorOf = (anc: string, id: string, seen = new Set<string>()): boolean => {
     if (seen.has(id)) return false; seen.add(id);
@@ -165,6 +177,7 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
     const set = (id: string, g: number) => { if (!hinted.has(id) && gen.get(id)! < g) { gen.set(id, g); changed = true; } };
     for (const [child, f] of homeFamily) set(child, Math.max(...f.parents.map(p => gen.get(p)!)) + 1);
     for (const p of partnerships) { const g = Math.max(gen.get(p.a)!, gen.get(p.b)!); set(p.a, g); set(p.b, g); }
+    for (const [id, anchor] of attached) if (!hinted.has(id)) { if (gen.get(id) !== gen.get(anchor)) { gen.set(id, gen.get(anchor)!); changed = true; } }
     // People with no parents on the chart sit just above their children.
     for (const id of ids) {
       if (homeFamily.has(id)) continue;
@@ -204,6 +217,15 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
       for (const q of more) { placed.add(q); if (end === 'left') chain.unshift(q); else chain.push(q); }
     };
     extend('left'); extend('right');
+    // Attachments go beside their anchor, on the outer side when the anchor ends the chain.
+    for (const m of [...chain]) {
+      const att = (attachments.get(m) ?? []).filter(a => !placed.has(a));
+      if (!att.length) continue;
+      att.forEach(a => placed.add(a));
+      const i = chain.indexOf(m);
+      if (chain.length > 1 && i === 0) chain.unshift(...att.slice().reverse());
+      else chain.splice(i + 1, 0, ...att);
+    }
     return chain;
   };
 
@@ -311,7 +333,7 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
     const a = [id, ...(partnersOf.get(id) ?? []).map(p => other(p, id))].map(x => ancestry.get(x)).filter((s): s is string => s !== undefined).sort()[0];
     return a;
   };
-  const roots = ids.filter(id => !homeFamily.has(id) && !(partnersOf.get(id) ?? []).some(p => homeFamily.has(other(p, id))))
+  const roots = ids.filter(id => !homeFamily.has(id) && !attached.has(id) && !(partnersOf.get(id) ?? []).some(p => homeFamily.has(other(p, id))))
     .sort((a, b) => {
       const ka = rootKey(a), kb = rootKey(b);
       if (ka !== undefined && kb !== undefined && ka !== kb) return ka < kb ? -1 : 1;
@@ -360,5 +382,31 @@ export function layoutGenogram(doc: GenogramDoc): Layout {
   const xs = [...xAbs.entries()].map(([id, v]) => [v - width(id) / 2, v + width(id) / 2]);
   const minX = Math.min(...xs.map(a => a[0])), maxX = Math.max(...xs.map(a => a[1]));
   const maxGen = Math.max(...gen.values());
-  return { x: xAbs, gen, families, partnerships, homeFamily, rowOf: (g: number) => g * ROW, width: maxX - minX, minX, maxX, maxGen };
+  return { x: xAbs, gen, families, partnerships, homeFamily, satellites, rowOf: (g: number) => g * ROW, width: maxX - minX, minX, maxX, maxGen };
+}
+
+/**
+ * Satellite birth parents (GenogramAI lib/familyLinks.ts satelliteBirthParents): birth parent id ->
+ * child id, for a birth parent whose only family tie on the chart is that one child (no parents,
+ * children, siblings, or partners other than the child's other birth parent).
+ */
+export function satelliteBirthParents(doc: GenogramDoc): Map<string, string> {
+  const out = new Map<string, string>();
+  const ids = new Set(doc.people.map(p => p.id));
+  const byChild = new Map<string, Set<string>>(), bpOf = new Map<string, Set<string>>();
+  for (const r of doc.relationships ?? []) {
+    if (r.type !== 'link-birth-parents' || r.from === r.to || !ids.has(r.from) || !ids.has(r.to)) continue;
+    (byChild.get(r.to) ?? byChild.set(r.to, new Set()).get(r.to)!).add(r.from);
+    (bpOf.get(r.from) ?? bpOf.set(r.from, new Set()).get(r.from)!).add(r.to);
+  }
+  for (const [bp, kids] of bpOf) {
+    if (kids.size !== 1) continue;
+    const child = [...kids][0];
+    const co = byChild.get(child)!;
+    if ((doc.children ?? []).some(c => c.child === bp || c.parents.includes(bp))) continue;
+    if ((doc.relationships ?? []).some(r => r.type === 'link-sibling' && (r.from === bp || r.to === bp))) continue;
+    if ((doc.partnerships ?? []).some(u => u.partners.includes(bp) && !co.has(u.partners[0] === bp ? u.partners[1] : u.partners[0]))) continue;
+    out.set(bp, child);
+  }
+  return out;
 }
