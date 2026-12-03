@@ -83,6 +83,8 @@ A minimal Genogram JSON document:
 
 See [SPEC.md](SPEC.md) and [schema/genogram-v1.json](schema/genogram-v1.json) for every field.
 
+**File extension.** Name Genogram JSON files `<name>.genogram.json`. A `$schema` key pointing at the schema URL gives validation and completion in editors that support JSON Schema.
+
 ### From an AI assistant
 
 Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, ChatGPT, Cursor and others). It serves the symbols, the drawing rules, this spec and the schema, and can validate and render Genogram JSON.
