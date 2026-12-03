@@ -2,6 +2,8 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/spec%20%26%20data-CC%20BY%204.0-blue)](LICENSE-DATA) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE-CODE) [![Spec](https://img.shields.io/badge/spec-v1.0-black)](https://genogramai.com/notation) [![MCP](https://img.shields.io/badge/MCP-server-indigo)](https://genogramai.com/mcp)
 
+![Open Genogram Notation, the modern genogram standard: genogram symbols for people, marriage, divorce, emotional relationship lines and medical shading](assets/marketing/open-genogram-notation-social-preview.png)
+
 An open standard for drawing genograms, published by GenogramAI under CC BY 4.0:
 
 - **177 symbols with stable ids** (people, life status, partnerships, children, twins, emotional lines, medical shading and categories, heritage, religion, education, social class, immigration, annotations), each with a name, meaning, drawing rule and a standalone SVG.
@@ -21,6 +23,25 @@ The Core level follows the conventions described by McGoldrick, Gerson and Petry
 | Symbol dataset | https://genogramai.com/genogram-symbols.json ([dist/genogram-symbols.json](dist/genogram-symbols.json)) |
 | MCP server (for AI assistants) | https://genogramai.com/api/mcp |
 | Downloads (SVG, PNG, sprite, draw.io) | https://genogramai.com/downloads/open-genogram-notation/ |
+
+## Genogram symbols and examples
+
+Free to use under CC BY 4.0 with the attribution below. Full-size images are in [assets/marketing](assets/marketing).
+
+| | |
+|---|---|
+| ![Genogram symbols for people: male, female, nonbinary, unknown, deceased, pregnancy, miscarriage, index person and twins](assets/marketing/genogram-symbols-people.png) | ![Genogram partner relationship lines: marriage, divorce, separation, cohabitation, engagement, dating and affair](assets/marketing/genogram-partner-relationship-lines.png) |
+| **Genogram symbols for people** | **Genogram partner lines** |
+| ![Genogram child lines: biological, adopted, foster, step, surrogate and donor-conceived children](assets/marketing/genogram-child-lines.png) | ![Genogram emotional relationship lines: close, distant, conflict, hostile, cutoff, fused, abuse and more](assets/marketing/genogram-emotional-relationship-lines.png) |
+| **Genogram child lines** | **Emotional relationship lines** |
+| ![Genogram medical shading symbols: physical or mental illness, alcohol or drug use, both, suspected, remission and recovery](assets/marketing/genogram-medical-shading-symbols.png) | ![Cultural genogram symbols: religion, education level and immigration markers](assets/marketing/genogram-cultural-symbols.png) |
+| **Genogram medical shading** | **Cultural genogram symbols** |
+| ![Example three-generation genogram drawn in Open Genogram Notation, with marriage, divorce, emotional lines and medical shading](assets/marketing/genogram-example-three-generation.png) | ![Example blended family genogram drawn in Open Genogram Notation](assets/marketing/genogram-example-blended-family.png) |
+| **Example: three-generation genogram** | **Example: blended family genogram** |
+| ![Example clinical genogram with emotional, medical, heritage, religion and education layers](assets/marketing/genogram-example-clinical-layers.png) | ![Open Genogram Notation 1.0 overview card with 18 common genogram symbols](assets/marketing/open-genogram-notation-standard.png) |
+| **Example: clinical genogram with layers** | **Overview card** |
+
+Draw these online for free in the [GenogramAI free genogram maker](https://genogramai.com/free-genogram-maker).
 
 ## What is in this repository
 
