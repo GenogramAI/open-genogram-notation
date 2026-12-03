@@ -1,0 +1,12 @@
+{
+  "title": "Open Genogram Notation",
+  "description": "An open standard for drawing genograms: 177 symbols and lines with stable ids, Core and Extended conformance levels, layout, accessibility and key rules, and Genogram JSON, an interchange format for whole genograms with a JSON Schema, validator and reference renderer. Human-readable specification: https://genogramai.com/notation",
+  "upload_type": "dataset",
+  "license": "cc-by-4.0",
+  "creators": [{"name": "GenogramAI"}],
+  "keywords": ["genogram", "family therapy", "social work", "family nursing", "genetic counseling", "notation", "open standard", "JSON Schema"],
+  "related_identifiers": [
+    {"identifier": "https://genogramai.com/notation", "relation": "isDocumentedBy", "resource_type": "publication-other"},
+    {"identifier": "https://genogramai.com/schemas/genogram/v1.json", "relation": "hasPart", "resource_type": "other"}
+  ]
+}
