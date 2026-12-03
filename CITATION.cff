@@ -7,6 +7,11 @@ authors:
     website: "https://genogramai.com"
 version: "1.0.3"
 date-released: "2026-12-03"
+doi: "10.5281/zenodo.24801618"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24801618"
+    description: "Concept DOI, always resolves to the latest version"
 license: CC-BY-4.0
 url: "https://genogramai.com/notation"
 repository-code: "https://github.com/GenogramAI/open-genogram-notation"
