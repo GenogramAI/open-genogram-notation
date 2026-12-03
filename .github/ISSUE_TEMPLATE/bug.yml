@@ -1,0 +1,21 @@
+name: Bug report
+description: Something wrong in the validator, renderer, schema, dataset or MCP server.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Genogram JSON or steps to reproduce
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version or URL used
+      description: For example the package version, or https://genogramai.com/api/mcp

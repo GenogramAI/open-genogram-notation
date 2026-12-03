@@ -1,0 +1,40 @@
+name: Propose a symbol or line
+description: Suggest a new symbol, relationship line or marker for the next 1.x release.
+title: "[Symbol] "
+labels: ["proposal", "new-symbol"]
+body:
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What it means
+      description: What does the symbol or line represent, and who needs it?
+    validations:
+      required: true
+  - type: textarea
+    id: drawing
+    attributes:
+      label: How it should be drawn
+      description: Describe it, or attach a sketch or image you made.
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When clinicians use it
+      description: A short example of a family or case where it matters.
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: Textbook, paper, agency form or other place this convention is used.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role (optional)
+      options: [Clinician / therapist, Social worker, Nurse / genetic counselor, Educator, Student, Researcher, Developer, Other]
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: If accepted, credit me by name in the changelog.

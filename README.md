@@ -1,0 +1,144 @@
+# Open Genogram Notation 1.0
+
+[![License: CC BY 4.0](https://img.shields.io/badge/spec%20%26%20data-CC%20BY%204.0-blue)](LICENSE-DATA) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE-CODE) [![Spec](https://img.shields.io/badge/spec-v1.0-black)](https://genogramai.com/notation) [![MCP](https://img.shields.io/badge/MCP-server-indigo)](https://genogramai.com/mcp)
+
+An open standard for drawing genograms, published by GenogramAI under CC BY 4.0:
+
+- **177 symbols with stable ids** (people, life status, partnerships, children, twins, emotional lines, medical shading and categories, heritage, religion, education, social class, immigration, annotations), each with a name, meaning, drawing rule and a standalone SVG.
+- **Two conformance levels.** Core covers the classic genogram conventions; Extended adds the modern symbols (gender diversity, chosen family, more emotional lines, colour-coded medical categories and more).
+- **Layout, accessibility and key rules**, plus lint rules a validator can check.
+- **Genogram JSON 1.0**, an interchange format for a whole genogram, with a JSON Schema.
+- A **validator** and a **reference SVG renderer** (this package).
+
+The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is published by GenogramAI, an independent product that is not affiliated with or endorsed by the authors or the publisher.
+
+| | |
+|---|---|
+| Spec (human-readable) | https://genogramai.com/notation |
+| Spec, version 1.0 permalink | https://genogramai.com/notation/v1 |
+| Spec as Markdown | [SPEC.md](SPEC.md) |
+| Genogram JSON schema | https://genogramai.com/schemas/genogram/v1.json ([schema/genogram-v1.json](schema/genogram-v1.json)) |
+| Symbol dataset | https://genogramai.com/genogram-symbols.json ([dist/genogram-symbols.json](dist/genogram-symbols.json)) |
+| MCP server (for AI assistants) | https://genogramai.com/api/mcp |
+| Downloads (SVG, PNG, sprite, draw.io) | https://genogramai.com/downloads/open-genogram-notation/ |
+
+## What is in this repository
+
+| Path | Contents | License |
+|---|---|---|
+| `SPEC.md` | The full specification | CC BY 4.0 |
+| `schema/genogram-v1.json` | JSON Schema (draft 2020-12) for Genogram JSON 1.0 | CC BY 4.0 |
+| `dist/genogram-symbols.json` | The symbol dataset | CC BY 4.0 |
+| `symbols/<category>/<id>.svg` | One SVG per symbol | CC BY 4.0 |
+| `sprite/open-genogram-notation-sprite.svg` | All symbols as one SVG sprite (`#ogn-<id>`) | CC BY 4.0 |
+| `drawio/open-genogram-notation.drawio.xml` | diagrams.net / draw.io shape library | CC BY 4.0 |
+| `examples/*.json` | Example genograms in Genogram JSON | CC BY 4.0 |
+| `src/` | TypeScript: types, schema, validator, layout, renderer | MIT |
+
+## Quick start
+
+### Use the symbols
+
+- **SVG files:** copy from `symbols/`, or download the zip from the downloads page.
+- **SVG sprite:** `<svg width="48" height="48"><use href="open-genogram-notation-sprite.svg#ogn-person-female"/></svg>`
+- **draw.io / diagrams.net:** File > Open Library from > URL, and paste
+  `https://genogramai.com/downloads/open-genogram-notation/open-genogram-notation.drawio.xml`
+
+### Validate and render a genogram (Node.js 20.10+)
+
+```sh
+npm install github:GenogramAI/open-genogram-notation
+```
+
+(Installing from GitHub builds the TypeScript on install. An npm release under the name `genogram-notation` is planned.)
+
+```js
+import { readFileSync, writeFileSync } from 'node:fs';
+import { validateGenogram, renderGenogram } from 'genogram-notation';
+
+const doc = JSON.parse(readFileSync('examples/three-generation.json', 'utf8'));
+const result = validateGenogram(doc);   // { valid, errors, warnings, issues, symbolsUsed }
+if (result.valid) writeFileSync('genogram.svg', renderGenogram(doc).svg);
+```
+
+Other exports: `dataset` (the symbol dataset), `SYMBOL_LIST`, `SYMBOL_BY_ID`, `GENOGRAM_SCHEMA`, `specMarkdown()`, the `GenogramDoc` types, lint rules and the crosswalk. Raw files are exported too: `genogram-notation/symbols.json`, `genogram-notation/schema.json`, `genogram-notation/sprite.svg`, `genogram-notation/drawio.xml`.
+
+A minimal Genogram JSON document:
+
+```json
+{
+  "$schema": "https://genogramai.com/schemas/genogram/v1.json",
+  "format": "genogram-json",
+  "version": "1.0",
+  "indexPerson": "c",
+  "people": [
+    { "id": "a", "name": "Ana", "symbol": "person-female" },
+    { "id": "b", "name": "Ben", "symbol": "person-male" },
+    { "id": "c", "name": "Cam", "symbol": "person-male", "birth": { "date": "1998" } }
+  ],
+  "partnerships": [{ "partners": ["a", "b"], "type": "relationship-marriage" }],
+  "children": [{ "child": "c", "parents": ["a", "b"] }]
+}
+```
+
+See [SPEC.md](SPEC.md) and [schema/genogram-v1.json](schema/genogram-v1.json) for every field.
+
+### From an AI assistant
+
+Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, ChatGPT, Cursor and others). It serves the symbols, the drawing rules, this spec and the schema, and can validate and render Genogram JSON.
+
+## How to cite
+
+APA:
+
+> GenogramAI. (2026). Open Genogram Notation (Version 1.0) [Standard and dataset]. https://genogramai.com/notation/v1
+
+BibTeX:
+
+```bibtex
+@misc{genogramai_ogn_2026,
+  author       = {{GenogramAI}},
+  title        = {Open Genogram Notation},
+  version      = {1.0},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://genogramai.com/notation/v1}},
+  note         = {Symbol dataset, Genogram JSON 1.0 format and conformance rules. Licensed CC BY 4.0}
+}
+```
+
+## Attribution
+
+When you use or adapt the symbols, dataset, schema or spec, credit:
+
+> Open Genogram Notation by GenogramAI (https://genogramai.com/notation), licensed CC BY 4.0.
+
+A chart drawn in the notation can carry the short credit line `Drawn in Open Genogram Notation 1.0 (genogramai.com/notation), CC BY 4.0, GenogramAI.`
+
+## License
+
+- Specification, schema, symbol dataset, symbol drawings and examples: [CC BY 4.0](LICENSE-DATA).
+- Code in `src/` and `scripts/`: [MIT](LICENSE-CODE).
+
+See [LICENSE](LICENSE) for details.
+
+## Development
+
+This repository is generated from the GenogramAI website source. `scripts/sync.sh` re-copies the sources, dataset, spec, schema, examples and symbol assets; `npm test` builds the package and renders every example.
+
+GenogramAI (https://genogramai.com) is an AI genogram editor that draws in this notation.
+
+## Contributing
+
+Open Genogram Notation is open to the community. Clinicians, educators, students, researchers and developers can:
+
+- **Propose a new symbol or line:** [open an issue](https://github.com/GenogramAI/open-genogram-notation/issues/new?template=propose-symbol.yml)
+- **Suggest an edit to a symbol or rule:** [open an issue](https://github.com/GenogramAI/open-genogram-notation/issues/new?template=suggest-edit.yml)
+- **Report a bug** in the validator, renderer, schema or MCP server: [open an issue](https://github.com/GenogramAI/open-genogram-notation/issues/new?template=bug.yml)
+- **No GitHub account?** Use the form at https://genogramai.com/notation#contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how proposals are reviewed and released.
+
+## Support the standard
+
+If Open Genogram Notation helps you, please **star this repository** so other clinicians, teachers and developers can find it, and link to https://genogramai.com/notation when you use it. Questions go in [Discussions](https://github.com/GenogramAI/open-genogram-notation/discussions); see [SUPPORT.md](SUPPORT.md).

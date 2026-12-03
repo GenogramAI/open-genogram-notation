@@ -1,0 +1,296 @@
+{
+  "$schema": "https://genogramai.com/schemas/genogram/v1.json",
+  "format": "genogram-json",
+  "version": "1.0",
+  "title": "Chen-Nakamura family: health and heritage",
+  "description": "Extended conformance: quadrant medical view, heritage patterns, religion and education badges, immigration, sexual orientation, a donor-conceived child and a two-mother family.",
+  "asOf": "2026-12",
+  "indexPerson": "lily",
+  "medicalStyle": "quadrants",
+  "people": [
+    {
+      "id": "wei",
+      "name": "Wei Chen",
+      "symbol": "person-male",
+      "status": "status-deceased",
+      "birth": {
+        "date": "1945"
+      },
+      "death": {
+        "date": "2018"
+      },
+      "conditions": [
+        {
+          "type": "medical-heart",
+          "label": "Heart disease"
+        },
+        {
+          "type": "medical-diabetes",
+          "label": "Diabetes"
+        }
+      ],
+      "heritage": [
+        {
+          "type": "heritage-horizontal",
+          "label": "Chinese"
+        }
+      ],
+      "religion": [
+        {
+          "type": "religion-buddhism"
+        }
+      ],
+      "immigration": "immigration-double"
+    },
+    {
+      "id": "mei",
+      "name": "Mei Chen",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1948"
+      },
+      "conditions": [
+        {
+          "type": "medical-depression",
+          "label": "Depression",
+          "status": "suspected"
+        }
+      ],
+      "heritage": [
+        {
+          "type": "heritage-horizontal",
+          "label": "Chinese"
+        }
+      ],
+      "religion": [
+        {
+          "type": "religion-buddhism",
+          "practicing": false
+        }
+      ],
+      "immigration": "immigration-double"
+    },
+    {
+      "id": "hiro",
+      "name": "Hiro Nakamura",
+      "symbol": "person-male",
+      "birth": {
+        "date": "1950"
+      },
+      "heritage": [
+        {
+          "type": "heritage-dots",
+          "label": "Japanese"
+        }
+      ],
+      "education": "education-doctorate"
+    },
+    {
+      "id": "aiko",
+      "name": "Aiko Nakamura",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1952"
+      },
+      "conditions": [
+        {
+          "type": "medical-cancer",
+          "label": "Breast cancer",
+          "status": "recovery"
+        }
+      ],
+      "heritage": [
+        {
+          "type": "heritage-dots",
+          "label": "Japanese"
+        }
+      ]
+    },
+    {
+      "id": "jun",
+      "name": "Jun Chen",
+      "symbol": "person-male",
+      "birth": {
+        "date": "1975"
+      },
+      "education": "education-master"
+    },
+    {
+      "id": "anna",
+      "name": "Anna Chen",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1978"
+      },
+      "orientation": "lesbian",
+      "heritage": [
+        {
+          "type": "heritage-horizontal",
+          "label": "Chinese"
+        }
+      ],
+      "education": "education-bachelor"
+    },
+    {
+      "id": "kei",
+      "name": "Kei Nakamura",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1979"
+      },
+      "orientation": "lesbian",
+      "heritage": [
+        {
+          "type": "heritage-dots",
+          "label": "Japanese"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "medical-anxiety",
+          "label": "Anxiety"
+        }
+      ]
+    },
+    {
+      "id": "ryo",
+      "name": "Ryo Nakamura",
+      "symbol": "person-trans-male",
+      "birth": {
+        "date": "1983"
+      }
+    },
+    {
+      "id": "lily",
+      "name": "Lily Chen-Nakamura",
+      "symbol": "person-female",
+      "birth": {
+        "date": "2012"
+      },
+      "heritage": [
+        {
+          "type": "heritage-horizontal",
+          "label": "Chinese"
+        },
+        {
+          "type": "heritage-dots",
+          "label": "Japanese"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "medical-adhd",
+          "label": "ADHD"
+        }
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "symbol": "person-unknown",
+      "status": "status-pregnancy"
+    }
+  ],
+  "partnerships": [
+    {
+      "partners": [
+        "wei",
+        "mei"
+      ],
+      "type": "relationship-marriage",
+      "events": [
+        {
+          "type": "married",
+          "date": "1970"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "hiro",
+        "aiko"
+      ],
+      "type": "relationship-marriage",
+      "events": [
+        {
+          "type": "married",
+          "date": "1976"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "anna",
+        "kei"
+      ],
+      "type": "relationship-marriage",
+      "events": [
+        {
+          "type": "married",
+          "date": "2009"
+        }
+      ]
+    }
+  ],
+  "children": [
+    {
+      "child": "jun",
+      "parents": [
+        "wei",
+        "mei"
+      ]
+    },
+    {
+      "child": "anna",
+      "parents": [
+        "wei",
+        "mei"
+      ]
+    },
+    {
+      "child": "kei",
+      "parents": [
+        "hiro",
+        "aiko"
+      ]
+    },
+    {
+      "child": "ryo",
+      "parents": [
+        "hiro",
+        "aiko"
+      ]
+    },
+    {
+      "child": "lily",
+      "parents": [
+        "anna",
+        "kei"
+      ],
+      "type": "child-sperm-donor"
+    },
+    {
+      "child": "pregnancy",
+      "parents": [
+        "anna",
+        "kei"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "lily",
+      "to": "kei",
+      "type": "emotional-close"
+    },
+    {
+      "from": "anna",
+      "to": "mei",
+      "type": "emotional-caretaker"
+    },
+    {
+      "from": "ryo",
+      "to": "hiro",
+      "type": "emotional-cutoff-repaired"
+    }
+  ]
+}

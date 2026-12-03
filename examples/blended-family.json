@@ -1,0 +1,463 @@
+{
+  "$schema": "https://genogramai.com/schemas/genogram/v1.json",
+  "format": "genogram-json",
+  "version": "1.0",
+  "title": "Walker-Okafor blended family",
+  "description": "Four generations with remarriage, a stepfamily, half siblings, twins, a pregnancy loss, a foster child, a pet and a household boundary.",
+  "asOf": "2026-12",
+  "indexPerson": "maya",
+  "people": [
+    {
+      "id": "harold",
+      "name": "Harold Walker",
+      "symbol": "person-male",
+      "status": "status-deceased",
+      "birth": {
+        "date": "1921"
+      },
+      "death": {
+        "date": "1994"
+      },
+      "conditions": [
+        {
+          "type": "medical-cancer",
+          "label": "Lung cancer"
+        }
+      ]
+    },
+    {
+      "id": "edith",
+      "name": "Edith Walker",
+      "symbol": "person-female",
+      "status": "status-deceased",
+      "birth": {
+        "date": "1924"
+      },
+      "death": {
+        "date": "2009"
+      }
+    },
+    {
+      "id": "george",
+      "name": "George Walker",
+      "symbol": "person-male",
+      "birth": {
+        "date": "1948"
+      }
+    },
+    {
+      "id": "ruth",
+      "name": "Ruth Walker",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1951"
+      }
+    },
+    {
+      "id": "joan",
+      "name": "Joan Price",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1950"
+      },
+      "status": "status-deceased",
+      "death": {
+        "date": "2019"
+      }
+    },
+    {
+      "id": "david",
+      "name": "David Walker",
+      "symbol": "person-male",
+      "birth": {
+        "date": "1974"
+      },
+      "conditions": [
+        {
+          "type": "medical-alcohol",
+          "label": "Alcohol use"
+        }
+      ]
+    },
+    {
+      "id": "karen",
+      "name": "Karen Lee",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1976"
+      }
+    },
+    {
+      "id": "ngozi",
+      "name": "Ngozi Okafor",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1979"
+      },
+      "heritage": [
+        {
+          "type": "heritage-diagonal-right",
+          "label": "Nigerian"
+        }
+      ]
+    },
+    {
+      "id": "emeka",
+      "name": "Emeka Okafor",
+      "symbol": "person-male",
+      "birth": {
+        "date": "1975"
+      },
+      "heritage": [
+        {
+          "type": "heritage-diagonal-right",
+          "label": "Nigerian"
+        }
+      ]
+    },
+    {
+      "id": "lisa",
+      "name": "Lisa Walker",
+      "symbol": "person-female",
+      "birth": {
+        "date": "1977"
+      }
+    },
+    {
+      "id": "maya",
+      "name": "Maya Walker",
+      "symbol": "person-female",
+      "birth": {
+        "date": "2001"
+      },
+      "conditions": [
+        {
+          "type": "medical-anxiety",
+          "label": "Anxiety"
+        }
+      ]
+    },
+    {
+      "id": "ben",
+      "name": "Ben Walker",
+      "symbol": "person-male",
+      "birth": {
+        "date": "2004"
+      }
+    },
+    {
+      "id": "chidi",
+      "name": "Chidi Okafor",
+      "symbol": "person-male",
+      "birth": {
+        "date": "2006"
+      },
+      "twin": {
+        "group": "t1",
+        "type": "twins-identical"
+      }
+    },
+    {
+      "id": "obi",
+      "name": "Obi Okafor",
+      "symbol": "person-male",
+      "birth": {
+        "date": "2006"
+      },
+      "twin": {
+        "group": "t1",
+        "type": "twins-identical"
+      }
+    },
+    {
+      "id": "loss",
+      "symbol": "person-unknown",
+      "status": "status-miscarriage",
+      "birth": {
+        "date": "2012"
+      }
+    },
+    {
+      "id": "zara",
+      "name": "Zara Walker",
+      "symbol": "person-female",
+      "birth": {
+        "date": "2014"
+      }
+    },
+    {
+      "id": "jay",
+      "name": "Jay Brooks",
+      "symbol": "person-male",
+      "birth": {
+        "date": "2011"
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam Ortiz",
+      "symbol": "person-nonbinary",
+      "birth": {
+        "date": "2000"
+      }
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "symbol": "person-male",
+      "birth": {
+        "date": "2024"
+      }
+    },
+    {
+      "id": "biscuit",
+      "name": "Biscuit",
+      "symbol": "person-pet",
+      "species": "Dog"
+    }
+  ],
+  "partnerships": [
+    {
+      "partners": [
+        "harold",
+        "edith"
+      ],
+      "type": "relationship-marriage",
+      "events": [
+        {
+          "type": "married",
+          "date": "1946"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "george",
+        "ruth"
+      ],
+      "type": "relationship-divorce",
+      "events": [
+        {
+          "type": "married",
+          "date": "1972"
+        },
+        {
+          "type": "divorced",
+          "date": "1985"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "george",
+        "joan"
+      ],
+      "type": "relationship-marriage",
+      "events": [
+        {
+          "type": "married",
+          "date": "1988"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "david",
+        "karen"
+      ],
+      "type": "relationship-divorce",
+      "events": [
+        {
+          "type": "married",
+          "date": "1999"
+        },
+        {
+          "type": "divorced",
+          "date": "2008"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "david",
+        "ngozi"
+      ],
+      "type": "relationship-marriage",
+      "events": [
+        {
+          "type": "married",
+          "date": "2011"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "ngozi",
+        "emeka"
+      ],
+      "type": "relationship-divorce",
+      "events": [
+        {
+          "type": "married",
+          "date": "2004"
+        },
+        {
+          "type": "divorced",
+          "date": "2009"
+        }
+      ]
+    },
+    {
+      "partners": [
+        "maya",
+        "sam"
+      ],
+      "type": "relationship-cohabitation",
+      "events": []
+    }
+  ],
+  "children": [
+    {
+      "child": "george",
+      "parents": [
+        "harold",
+        "edith"
+      ]
+    },
+    {
+      "child": "david",
+      "parents": [
+        "george",
+        "ruth"
+      ]
+    },
+    {
+      "child": "lisa",
+      "parents": [
+        "george",
+        "ruth"
+      ]
+    },
+    {
+      "child": "maya",
+      "parents": [
+        "david",
+        "karen"
+      ]
+    },
+    {
+      "child": "ben",
+      "parents": [
+        "david",
+        "karen"
+      ]
+    },
+    {
+      "child": "chidi",
+      "parents": [
+        "ngozi",
+        "emeka"
+      ]
+    },
+    {
+      "child": "obi",
+      "parents": [
+        "ngozi",
+        "emeka"
+      ]
+    },
+    {
+      "child": "chidi",
+      "parents": [
+        "david"
+      ],
+      "type": "child-step"
+    },
+    {
+      "child": "loss",
+      "parents": [
+        "david",
+        "ngozi"
+      ]
+    },
+    {
+      "child": "zara",
+      "parents": [
+        "david",
+        "ngozi"
+      ]
+    },
+    {
+      "child": "jay",
+      "parents": [
+        "david",
+        "ngozi"
+      ],
+      "type": "child-foster",
+      "since": "2022",
+      "livedWith": [
+        {
+          "from": "2022"
+        }
+      ]
+    },
+    {
+      "child": "leo",
+      "parents": [
+        "maya",
+        "sam"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "maya",
+      "to": "david",
+      "type": "emotional-distant"
+    },
+    {
+      "from": "maya",
+      "to": "ngozi",
+      "type": "emotional-conflict",
+      "label": "since 2011"
+    },
+    {
+      "from": "ben",
+      "to": "chidi",
+      "type": "emotional-friendship"
+    },
+    {
+      "from": "david",
+      "to": "zara",
+      "type": "emotional-focused-on"
+    },
+    {
+      "from": "lisa",
+      "to": "biscuit",
+      "type": "link-pet-owner"
+    }
+  ],
+  "groups": [
+    {
+      "type": "annotation-household",
+      "members": [
+        "david",
+        "ngozi",
+        "zara",
+        "jay",
+        "chidi",
+        "obi"
+      ],
+      "label": "Lives together"
+    }
+  ],
+  "triangles": [
+    {
+      "members": [
+        "david",
+        "ngozi",
+        "maya"
+      ]
+    }
+  ]
+}

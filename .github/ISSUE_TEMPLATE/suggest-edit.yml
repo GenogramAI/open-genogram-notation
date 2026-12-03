@@ -1,0 +1,28 @@
+name: Suggest an edit
+description: Improve an existing symbol, its wording, or a drawing, accessibility or key rule.
+title: "[Edit] "
+labels: ["proposal", "edit"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Symbol id or rule number
+      description: For example emotional-cutoff-repaired, L4, A2 or GN-301.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change, and why
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: If accepted, credit me by name in the changelog.

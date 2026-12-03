@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Suggest without a GitHub account
+    url: https://genogramai.com/notation#contribute
+    about: Use the form on the Open Genogram Notation page. It reaches the same editors.
+  - name: GenogramAI app support
+    url: https://genogramai.com/contact
+    about: Questions about the GenogramAI editor itself, accounts or billing.

@@ -1,0 +1,71 @@
+{
+  "name": "genogram-notation",
+  "version": "1.0.0",
+  "description": "Open Genogram Notation 1.0: genogram symbol dataset, Genogram JSON schema, validator and reference SVG renderer.",
+  "type": "module",
+  "license": "MIT AND CC-BY-4.0",
+  "author": "GenogramAI (https://genogramai.com)",
+  "homepage": "https://genogramai.com/notation",
+  "keywords": [
+    "genogram",
+    "genograms",
+    "family-tree",
+    "family-therapy",
+    "notation",
+    "json-schema",
+    "svg",
+    "open-standard"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./symbols.json": "./dist/genogram-symbols.json",
+    "./schema.json": "./schema/genogram-v1.json",
+    "./sprite.svg": "./sprite/open-genogram-notation-sprite.svg",
+    "./drawio.xml": "./drawio/open-genogram-notation.drawio.xml",
+    "./symbols/*": "./symbols/*",
+    "./examples/*": "./examples/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "dist",
+    "schema",
+    "symbols",
+    "sprite",
+    "drawio",
+    "examples",
+    "SPEC.md",
+    "LICENSE",
+    "LICENSE-CODE",
+    "LICENSE-DATA"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "npm run build && node test/render.test.mjs",
+    "sync": "bash scripts/sync.sh",
+    "prepublishOnly": "npm test",
+    "prepare": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GenogramAI/open-genogram-notation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GenogramAI/open-genogram-notation/issues"
+  }
+}

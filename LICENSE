@@ -1,0 +1,16 @@
+Open Genogram Notation (genogram-notation) is dual-licensed by content type.
+
+1. Specification, data and symbols: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   Applies to: SPEC.md, schema/, dist/, symbols/, sprite/, drawio/, examples/ and
+   src/data/genogram-symbols.json, and to the specification text, symbol definitions and
+   symbol drawings wherever they appear.
+   Full terms: LICENSE-DATA and https://creativecommons.org/licenses/by/4.0/legalcode
+   Attribution: "Open Genogram Notation by GenogramAI (https://genogramai.com/notation), licensed CC BY 4.0."
+
+2. Code: MIT License
+   Applies to: the TypeScript source in src/ (other than the dataset above), test/ and scripts/.
+   Full terms: LICENSE-CODE
+
+The npm "license" field is "MIT AND CC-BY-4.0" to reflect both.
+
+The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is published by GenogramAI, an independent product that is not affiliated with or endorsed by the authors or the publisher.
