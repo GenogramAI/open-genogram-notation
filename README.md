@@ -117,9 +117,16 @@ Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, C
 | Place | What | Status |
 |---|---|---|
 | [JSON Schema Store](https://www.schemastore.org) | Genogram JSON schema for `*.genogram.json` files (VS Code, JetBrains and other editors) | [submitted](https://github.com/SchemaStore/schemastore/pull/6802) |
-| [draw.io libraries](https://github.com/jgraph/drawio-libs) | Link to the draw.io shape library | [submitted](https://github.com/jgraph/drawio-libs/pull/34) |
+| [draw.io libraries](https://github.com/jgraph/drawio-libs) | Link to the draw.io shape library | [closed, not merged](https://github.com/jgraph/drawio-libs/pull/34); the library is in [drawio/](drawio) here |
 | [Excalidraw libraries](https://libraries.excalidraw.com) | Excalidraw library of 31 core symbols | [submitted](https://github.com/excalidraw/excalidraw-libraries/pull/3056) |
 | [Mermaid](https://github.com/mermaid-js/mermaid) | Notation reference for the requested pedigree / family diagram type | [discussion](https://github.com/mermaid-js/mermaid/issues/1589) |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.genogramai/genogram-symbols) | MCP server `com.genogramai/genogram-symbols` | listed |
+| [Glama](https://glama.ai/mcp/connectors/com.genogramai/genogram-symbols) | MCP connector listing | listed |
+| [Awesome Remote MCP Servers](https://github.com/punkpeye/awesome-remote-mcp-servers) | MCP server | [submitted](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/7041) |
+| Awesome MCP Servers lists | MCP server | listed in [TensorBlock](https://github.com/TensorBlock/awesome-mcp-servers/pull/7861), [mcpHQ](https://github.com/mcpHQ/awesome-mcp-servers/pull/1229) and [Sagargupta16](https://github.com/Sagargupta16/awesome-mcp-servers/pull/700) |
+| [Awesome Genealogy](https://github.com/lgg/awesome-genealogy) | The standard, under GEDCOM and Data Standards | [submitted](https://github.com/lgg/awesome-genealogy/pull/17) |
+| [Awesome Open Standards](https://github.com/kaypee90/awesome-open-standards) | The standard | [submitted](https://github.com/kaypee90/awesome-open-standards/pull/47) |
+| [Awesome Genograms](https://github.com/awesomedirectory/awesome-genograms) | The standard, under Open Standards & Symbol Sets | listed |
 | [genogramai.com/notation](https://genogramai.com/notation) | Spec, downloads and MCP server | live |
 
 ## How to cite
