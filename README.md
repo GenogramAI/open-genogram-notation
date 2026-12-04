@@ -56,6 +56,7 @@ Draw these online for free in the [GenogramAI free genogram maker](https://genog
 | `sprite/open-genogram-notation-sprite.svg` | All symbols as one SVG sprite (`#ogn-<id>`) | CC BY 4.0 |
 | `drawio/open-genogram-notation.drawio.xml` | diagrams.net / draw.io shape library | CC BY 4.0 |
 | `excalidraw/open-genogram-notation.excalidrawlib` | Excalidraw library: 31 core symbols as native shapes (built by `scripts/excalidraw-library.py`) | CC BY 4.0 |
+| `office/open-genogram-notation-shapes.pptx` | PowerPoint shape library: all 177 symbols as editable native shapes, also opens in Google Slides and Keynote (built by `scripts/build-pptx.py`; see [office/README.md](office/README.md)) | CC BY 4.0 |
 | `examples/*.json` | Example genograms in Genogram JSON | CC BY 4.0 |
 | `src/` | TypeScript: types, schema, validator, layout, renderer, GEDCOM 7 export | MIT |
 | `docs/gedcom-crosswalk.md` | Crosswalk between Genogram JSON and GEDCOM 7.0 / 5.5.1 | CC BY 4.0 |
@@ -70,6 +71,7 @@ Draw these online for free in the [GenogramAI free genogram maker](https://genog
 - **draw.io / diagrams.net:** File > Open Library from > URL, and paste
   `https://genogramai.com/downloads/open-genogram-notation/open-genogram-notation.drawio.xml`
 - **Excalidraw:** open the library panel, choose Open, and pick `excalidraw/open-genogram-notation.excalidrawlib`.
+- **PowerPoint, Google Slides, Keynote:** open `office/open-genogram-notation-shapes.pptx` (in Google Slides: File > Import slides) and copy the symbols you need. Each is an editable group named with its id.
 
 ### Validate and render a genogram (Node.js 20.10+)
 
