@@ -17,7 +17,7 @@ DL="$SRC/public/downloads/open-genogram-notation"
 # 1. TypeScript sources (not codec.ts: needs zlib; not examples.ts: site-only)
 rm -rf "$HERE/src/app" "$HERE/src/data"
 mkdir -p "$HERE/src/app" "$HERE/src/data"
-for f in format validate layout render spec specMarkdown mapping marks; do cp "$NOTATION/$f.ts" "$HERE/src/$f.ts"; done
+for f in format validate layout render spec specMarkdown mapping marks gedcom; do cp "$NOTATION/$f.ts" "$HERE/src/$f.ts"; done
 cp "$NOTATION"/app/*.ts "$HERE/src/app/"
 cp "$SRC/src/data/genogram-symbols.json" "$HERE/src/data/genogram-symbols.json"
 # Node ESM needs explicit .js extensions on relative imports and an import attribute on JSON.
@@ -35,6 +35,9 @@ cp "$DL/open-genogram-notation-sprite.svg" "$HERE/sprite/open-genogram-notation-
 rm -f "$HERE"/examples/*.json
 cp "$SRC"/src/data/genogram-examples/*.json "$HERE/examples/"
 (cd "$SRC" && npx -y tsx -e "import { GENOGRAM_SCHEMA } from './src/lib/notation/format'; process.stdout.write(JSON.stringify(GENOGRAM_SCHEMA, null, 2) + '\n');") > "$HERE/schema/genogram-v1.json"
+# GEDCOM 7 extension definitions (YAML, https://gedcom.io/terms/format), also served at their URIs
+rm -rf "$HERE/gedcom" && mkdir -p "$HERE/gedcom"
+(cd "$SRC" && OUT="$HERE/gedcom" npx -y tsx -e "import { GEDCOM_EXTENSIONS } from './src/lib/notation/gedcom'; import { writeFileSync } from 'node:fs'; for (const e of GEDCOM_EXTENSIONS) writeFileSync(process.env.OUT + '/' + e.name + '.yaml', e.yaml);")
 
 # 3. Symbol SVGs by category
 rm -rf "$HERE/symbols"

@@ -18,6 +18,7 @@ export {
 export { validateGenogram, symbolsUsedBy, type Issue, type ValidationResult } from './validate.js';
 export { renderGenogram, type RenderOptions, type RenderResult } from './render.js';
 export { specMarkdown } from './specMarkdown.js';
+export { toGedcom7, gedcomDate, gedcomPeriod, GEDCOM_EXTENSIONS, GEDCOM_EXT_BASE, type GedcomOptions, type GedcomExtension } from './gedcom.js';
 export {
   SPEC_TITLE, LICENSE_NAME, LICENSE_URL, ATTRIBUTION_TEXT, NON_AFFILIATION, CORE_IDS, EXTENDED_IDS,
   LINT_RULES, CROSSWALK, CITATION,

@@ -36,11 +36,13 @@
     "src",
     "dist",
     "schema",
+    "gedcom",
     "symbols",
     "sprite",
     "drawio",
     "examples",
     "SPEC.md",
+    "docs",
     "LICENSE",
     "LICENSE-CODE",
     "LICENSE-DATA"
@@ -52,7 +54,7 @@
   "scripts": {
     "build": "tsc -p .",
     "typecheck": "tsc -p . --noEmit",
-    "test": "npm run build && node test/render.test.mjs",
+    "test": "npm run build && node test/render.test.mjs && node test/gedcom.test.mjs",
     "sync": "bash scripts/sync.sh",
     "prepublishOnly": "npm test",
     "prepare": "tsc -p ."

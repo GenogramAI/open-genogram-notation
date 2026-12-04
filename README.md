@@ -57,7 +57,9 @@ Draw these online for free in the [GenogramAI free genogram maker](https://genog
 | `drawio/open-genogram-notation.drawio.xml` | diagrams.net / draw.io shape library | CC BY 4.0 |
 | `excalidraw/open-genogram-notation.excalidrawlib` | Excalidraw library: 31 core symbols as native shapes (built by `scripts/excalidraw-library.py`) | CC BY 4.0 |
 | `examples/*.json` | Example genograms in Genogram JSON | CC BY 4.0 |
-| `src/` | TypeScript: types, schema, validator, layout, renderer | MIT |
+| `src/` | TypeScript: types, schema, validator, layout, renderer, GEDCOM 7 export | MIT |
+| `docs/gedcom-crosswalk.md` | Crosswalk between Genogram JSON and GEDCOM 7.0 / 5.5.1 | CC BY 4.0 |
+| `gedcom/*.yaml` | GEDCOM 7 extension definitions for the `_OGN_` tags | CC BY 4.0 |
 
 ## Quick start
 
@@ -109,6 +111,15 @@ A minimal Genogram JSON document:
 See [SPEC.md](SPEC.md) and [schema/genogram-v1.json](schema/genogram-v1.json) for every field.
 
 **File extension.** Name Genogram JSON files `<name>.genogram.json`. A `$schema` key pointing at the schema URL gives validation and completion in editors that support JSON Schema.
+
+### Export to GEDCOM 7
+
+```js
+import { toGedcom7 } from 'genogram-notation';
+writeFileSync('family.ged', toGedcom7(doc));   // or toGedcom7(doc, { omitHealth: true })
+```
+
+People, births, deaths, couples, children, adoption and twins go into standard GEDCOM structures. Emotional relationships become associations (`ASSO`); health conditions, households and the genogram symbol ids go into documented `_OGN_` extension tags. See [docs/gedcom-crosswalk.md](docs/gedcom-crosswalk.md) for every mapping, what GEDCOM cannot express, and the GEDCOM 5.5.1 differences.
 
 ### From an AI assistant
 
