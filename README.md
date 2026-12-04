@@ -129,7 +129,7 @@ Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, C
 
 | Place | What | Status |
 |---|---|---|
-| [JSON Schema Store](https://www.schemastore.org) | Genogram JSON schema for `*.genogram.json` files (VS Code, JetBrains and other editors) | [submitted](https://github.com/SchemaStore/schemastore/pull/6802) |
+| [JSON Schema Store](https://www.schemastore.org) | Genogram JSON schema for `*.genogram.json` files (VS Code, JetBrains and other editors) | [merged](https://github.com/SchemaStore/schemastore/pull/6802) |
 | [draw.io libraries](https://github.com/jgraph/drawio-libs) | Link to the draw.io shape library | [closed, not merged](https://github.com/jgraph/drawio-libs/pull/34); the library is in [drawio/](drawio) here |
 | [Excalidraw libraries](https://libraries.excalidraw.com) | Excalidraw library of 31 core symbols | [submitted](https://github.com/excalidraw/excalidraw-libraries/pull/3056) |
 | [Mermaid](https://github.com/mermaid-js/mermaid) | Notation reference for the requested pedigree / family diagram type | [discussion](https://github.com/mermaid-js/mermaid/issues/1589) |
@@ -140,6 +140,13 @@ Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, C
 | [Awesome Genealogy](https://github.com/lgg/awesome-genealogy) | The standard, under GEDCOM and Data Standards | [submitted](https://github.com/lgg/awesome-genealogy/pull/17) |
 | [Awesome Open Standards](https://github.com/kaypee90/awesome-open-standards) | The standard | [submitted](https://github.com/kaypee90/awesome-open-standards/pull/47) |
 | [Awesome Genograms](https://github.com/awesomedirectory/awesome-genograms) | The standard, under Open Standards & Symbol Sets | listed |
+| [Hugging Face](https://huggingface.co/datasets/GenogramAI/open-genogram-notation) | Symbol dataset (177 rows), schema and examples | listed |
+| [FAIRsharing](https://fairsharing.org/9516) | Standard record (model and format) | in curation |
+| [GEDCOM registries](https://github.com/FamilySearch/GEDCOM-registries) | `_OGN_` GEDCOM 7 extension tags ([crosswalk](docs/gedcom-crosswalk.md)) | [submitted](https://github.com/FamilySearch/GEDCOM-registries/pull/339) |
+| [Awesome JSON Schema](https://github.com/sourcemeta/awesome-jsonschema) | Genogram JSON, under Related Specifications | [submitted](https://github.com/sourcemeta/awesome-jsonschema/pull/79) |
+| [Grok Build Directory](https://grok-build.directory/plugins/open-genogram-notation) | MCP server plugin | listed |
+| [AlternativeTo](https://alternativeto.net/software/open-genogram-notation/) | The standard | submitted |
+| [mcpservers.org](https://mcpservers.org) | MCP server | submitted |
 | [genogramai.com/notation](https://genogramai.com/notation) | Spec, downloads and MCP server | live |
 
 ## How to cite
