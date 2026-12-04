@@ -1,4 +1,4 @@
-# Open Genogram Notation: PowerPoint shape library
+# Open Genogram Notation: PowerPoint shape library and Visio stencil
 
 `open-genogram-notation-shapes.pptx` is a 16:9 slide deck with all 177 Open Genogram Notation 1.0 symbols (56 Core, 121 Extended) drawn as native, editable shapes. It opens in PowerPoint, Google Slides and Keynote. Copy the symbols you need into your own slides, documents or worksheets.
 
@@ -36,6 +36,20 @@ All 177 symbols are native shapes. None are pictures. They are built from rectan
 
 The symbol meanings and drawing rules are in [SPEC.md](../SPEC.md) and at https://genogramai.com/notation.
 
+## Visio
+
+`open-genogram-notation.vssx` is a Microsoft Visio stencil with the same 177 symbols, one master per symbol, in the same category order as the deck (people, markers and status first, education and annotations last).
+
+- **Master name** is the symbol name (for example "Male" or "Divorce"). The tooltip (master prompt) gives the meaning, the stable id and whether it is Core or Extended.
+- **Shape data:** every shape you drop carries the fields `OGN id` (for example `relationship-divorce`), `OGN name`, `OGN level` (Core or Extended), `OGN category` and `Meaning`. Right-click a shape and choose Data, Shape Data to see them. You can use them in reports or to build a key.
+- **Native geometry:** each symbol is a group of Visio shapes with real lines, curves and fills, converted from the reference SVG by the same converter as the PowerPoint library. Line colours and weights match the deck (1 SVG unit of stroke = 1 pt). Dashed lines use the nearest built-in Visio line pattern. Symbols resize cleanly, and you can open a group to recolour or restyle a part.
+
+**How to open:** in Visio, go to the Shapes pane and choose More Shapes, Open Stencil (in older versions File, Shapes, Open Stencil), then pick `open-genogram-notation.vssx`. The stencil docks in the Shapes pane; drag symbols onto the page. To keep it handy, save a copy in your My Shapes folder (Documents\My Shapes) and it will appear under More Shapes, My Shapes.
+
+**Tested only in LibreOffice, not in Visio.** The file was built to the [MS-VSDX] format and checked with LibreOffice 24.2 and libvisio 0.1.7: libvisio reads all 177 masters, and a drawing built from the same masters renders every symbol with the expected geometry. It has not been opened in Microsoft Visio. If something does not look right in Visio, please open an issue.
+
+Licence and attribution are the same as for the deck (CC BY 4.0, see below): Genogram symbols from GenogramAI (Open Genogram Notation, https://genogramai.com/notation)
+
 ## Licence and attribution
 
 CC BY 4.0 — Genogram symbols from GenogramAI (Open Genogram Notation, https://genogramai.com/notation)
@@ -50,4 +64,12 @@ The deck is generated from `dist/genogram-symbols.json` by `scripts/build-pptx.p
 python3 -m venv .venv && .venv/bin/pip install python-pptx shapely
 npm run build   # lib/ is used to render the example slide
 .venv/bin/python scripts/build-pptx.py
+```
+
+The Visio stencil is built from the same data by `scripts/build-vssx.py`, which reuses the SVG converter in `scripts/build-pptx.py`:
+
+```sh
+.venv/bin/python scripts/build-vssx.py                         # writes office/open-genogram-notation.vssx
+.venv/bin/python scripts/build-vssx.py --vsdx /tmp/check.vsdx  # also a drawing with every master placed, for checking
+soffice --headless --convert-to pdf /tmp/check.vsdx            # render it with LibreOffice (libvisio)
 ```
