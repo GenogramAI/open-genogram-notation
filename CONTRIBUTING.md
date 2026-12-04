@@ -17,6 +17,8 @@ Thank you for helping shape the standard. Suggestions are welcome from anyone wh
 
 ## Pull requests
 
+New here? Issues labelled [good first issue](https://github.com/GenogramAI/open-genogram-notation/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are scoped for a first contribution; comment on one before you start.
+
 Small fixes (typos, wording, docs, tests) are welcome as pull requests. For new symbols or rule changes, please open an issue first so the proposal can be discussed. The symbol dataset is generated from the GenogramAI editor source, so dataset changes are applied by the editors rather than merged directly.
 
 ## License
