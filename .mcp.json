@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "open-genogram-notation": {
+      "type": "http",
+      "url": "https://genogramai.com/api/mcp"
+    }
+  }
+}
