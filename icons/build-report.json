@@ -1,0 +1,85 @@
+{
+  "omitted": [],
+  "merged": [
+    {
+      "kept": "person-male",
+      "dropped": [
+        "status-alive"
+      ]
+    },
+    {
+      "kept": "relationship-marriage",
+      "dropped": [
+        "relationship-life-partner"
+      ]
+    },
+    {
+      "kept": "relationship-physical-separation",
+      "dropped": [
+        "relationship-cohabitation-ended"
+      ]
+    },
+    {
+      "kept": "relationship-separation",
+      "dropped": [
+        "relationship-life-partner-ended"
+      ]
+    },
+    {
+      "kept": "emotional-connected",
+      "dropped": [
+        "emotional-harmony"
+      ]
+    },
+    {
+      "kept": "emotional-close",
+      "dropped": [
+        "emotional-friendship"
+      ]
+    },
+    {
+      "kept": "emotional-abuse-physical",
+      "dropped": [
+        "emotional-abuse"
+      ]
+    },
+    {
+      "kept": "medical-shading-illness",
+      "dropped": [
+        "medical-heart",
+        "medical-cancer",
+        "medical-diabetes",
+        "medical-mental-health",
+        "medical-neurological",
+        "medical-respiratory",
+        "medical-autoimmune",
+        "medical-genetic",
+        "medical-reproductive",
+        "medical-anxiety",
+        "medical-bipolar",
+        "medical-depression",
+        "medical-ptsd",
+        "medical-other",
+        "medical-ocd",
+        "medical-adhd",
+        "medical-eating-disorder",
+        "medical-schizophrenia",
+        "medical-trauma",
+        "medical-learning-disability"
+      ]
+    },
+    {
+      "kept": "medical-shading-substance",
+      "dropped": [
+        "medical-substance",
+        "medical-alcohol"
+      ]
+    }
+  ],
+  "counts": {
+    "symbols": 177,
+    "icons": 148,
+    "aliases": 427,
+    "aliasesSkipped": 21
+  }
+}
