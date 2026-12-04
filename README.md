@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24801618.svg)](https://doi.org/10.5281/zenodo.24801618)
 
-[![License: CC BY 4.0](https://img.shields.io/badge/spec%20%26%20data-CC%20BY%204.0-blue)](LICENSE-DATA) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE-CODE) [![Spec](https://img.shields.io/badge/spec-v1.0-black)](https://genogramai.com/notation) [![MCP](https://img.shields.io/badge/MCP-server-indigo)](https://genogramai.com/mcp)
+[![License: CC BY 4.0](https://img.shields.io/badge/spec%20%26%20data-CC%20BY%204.0-blue)](LICENSE-DATA) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE-CODE) [![Spec](https://img.shields.io/badge/spec-v1.0-black)](https://genogramai.com/notation) [![MCP](https://img.shields.io/badge/MCP-server-indigo)](https://genogramai.com/mcp) [![GitHub stars](https://img.shields.io/github/stars/GenogramAI/open-genogram-notation?style=social)](https://github.com/GenogramAI/open-genogram-notation/stargazers)
 
 ![Open Genogram Notation, the modern genogram standard: genogram symbols for people, marriage, divorce, emotional relationship lines and medical shading](assets/marketing/open-genogram-notation-social-preview.png)
 
