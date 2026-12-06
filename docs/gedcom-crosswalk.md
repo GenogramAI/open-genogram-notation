@@ -41,7 +41,7 @@ Comments and corrections are welcome as issues on this repository.
 
 | Genogram JSON | GEDCOM 7.0 |
 |---|---|
-| `format`, `version`, `notation` | `HEAD.GEDC.VERS 7.0`; `HEAD.SOUR https://genogramai.com/notation` with `VERS 1.0` |
+| `format`, `version`, `notation` | `HEAD.GEDC.VERS 7.0`; `HEAD.SOUR https://github.com/GenogramAI/open-genogram-notation` with `VERS 1.0` |
 | `title`, `description` | First lines of `HEAD.NOTE` |
 | `asOf` | A sentence in `HEAD.NOTE`. GEDCOM `HEAD.DATE` is the date the file was made, which is a different thing. |
 | `indexPerson` | `1 _OGN_SYMBOL marker-index-person` on the index person's `INDI`. GEDCOM has no standard "focus person". |

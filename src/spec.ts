@@ -164,6 +164,6 @@ export const CROSSWALK: CrosswalkRow[] = SYMBOL_LIST.map((s: DatasetSymbol) => (
 }));
 
 export const CITATION = {
-  apa: `GenogramAI. (2026). Open Genogram Notation (Version ${NOTATION_VERSION}) [Standard and dataset]. https://genogramai.com/notation/v1`,
-  bibtex: `@misc{genogramai_ogn_2026,\n  author       = {{GenogramAI}},\n  title        = {Open Genogram Notation},\n  version      = {${NOTATION_VERSION}},\n  year         = {2026},\n  month        = dec,\n  howpublished = {\\url{https://genogramai.com/notation/v1}},\n  note         = {Symbol dataset, Genogram JSON 1.0 format and conformance rules. Licensed CC BY 4.0}\n}`,
+  apa: `GenogramAI. (2026). Open Genogram Notation (Version ${NOTATION_VERSION}) [Standard and dataset]. https://genogramai.com/notation/v1. https://doi.org/10.5281/zenodo.24801618`,
+  bibtex: `@misc{genogramai_ogn_2026,\n  author       = {{GenogramAI}},\n  title        = {Open Genogram Notation},\n  version      = {${NOTATION_VERSION}},\n  year         = {2026},\n  month        = dec,\n  howpublished = {\\url{https://genogramai.com/notation/v1}},\n  doi          = {10.5281/zenodo.24801618},\n  note         = {Symbol dataset, Genogram JSON 1.0 format and conformance rules. Licensed CC BY 4.0}\n}`,
 };

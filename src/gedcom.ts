@@ -288,9 +288,9 @@ export function toGedcom7(doc: GenogramDoc, opts: GedcomOptions = {}): string {
   w.add(1, 'SCHMA');
   for (const e of ext) w.add(2, 'TAG', `${e.tag} ${e.uri}`);
   w.add(2, 'TAG', `${RELOCATED_DATE.tag} ${RELOCATED_DATE.uri}`);
-  w.add(1, 'SOUR', 'https://genogramai.com/notation');
+  w.add(1, 'SOUR', 'https://github.com/GenogramAI/open-genogram-notation');
   w.add(2, 'VERS', NOTATION_VERSION);
-  w.add(2, 'NAME', 'Open Genogram Notation (Genogram JSON to GEDCOM 7)');
+  w.add(2, 'NAME', 'genogram-notation (Genogram JSON to GEDCOM 7 converter)');
   const headNote = [
     doc.title, doc.description,
     doc.asOf ? `The genogram describes the family as of ${doc.asOf}.` : '',

@@ -335,7 +335,7 @@ Classic names are descriptive. NSGC equivalents refer to the NSGC standardized p
 
 APA:
 
-> GenogramAI. (2026). Open Genogram Notation (Version 1.0) [Standard and dataset]. https://genogramai.com/notation/v1
+> GenogramAI. (2026). Open Genogram Notation (Version 1.0) [Standard and dataset]. https://genogramai.com/notation/v1. https://doi.org/10.5281/zenodo.24801618
 
 BibTeX:
 
@@ -347,6 +347,7 @@ BibTeX:
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://genogramai.com/notation/v1}},
+  doi          = {10.5281/zenodo.24801618},
   note         = {Symbol dataset, Genogram JSON 1.0 format and conformance rules. Licensed CC BY 4.0}
 }
 ```
