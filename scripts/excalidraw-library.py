@@ -156,7 +156,8 @@ def twins(name, identical):
     it.line(50, 16, 78, 54)
     if identical:
         it.line(36, 35, 64, 35)
-    person(it, "m", 22, 66, 24); person(it, "f", 78, 66, 24)
+    # identical twins are always the same sex
+    person(it, "m", 22, 66, 24); person(it, "m" if identical else "f", 78, 66, 24)
     items.append(it)
 
 twins("Fraternal twins", False)
