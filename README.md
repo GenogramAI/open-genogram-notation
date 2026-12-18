@@ -59,6 +59,7 @@ Draw these online for free in the [GenogramAI free genogram maker](https://genog
 | `office/open-genogram-notation-shapes.pptx` | PowerPoint shape library: all 177 symbols as editable native shapes, also opens in Google Slides and Keynote (built by `scripts/build-pptx.py`; see [office/README.md](office/README.md)) | CC BY 4.0 |
 | `office/open-genogram-notation.vssx` | Microsoft Visio stencil: one master per symbol with an `OGN id` shape data field (built by `scripts/build-vssx.py`; tested in LibreOffice only, see [office/README.md](office/README.md#visio)) | CC BY 4.0 |
 | `emoji/` | Slack and Discord custom emoji: all 177 symbols as 128x128 colour PNGs, zipped per platform, plus a 50-emoji starter set for Discord servers without boosts (built by `scripts/build-emoji.py`; see [emoji/README.md](emoji/README.md)) | CC BY 4.0 |
+| `emoji/font/OpenGenogramNotationEmoji.ttf` | Colour emoji font: each symbol on a fixed private-use code point from U+E000 (`codepoints.json`, `cheatsheet.html`). Works in Chrome, Edge, Safari, macOS, iOS, Android and Windows; not Firefox (built by `scripts/build-emoji-font.py`; see [emoji/font/README.md](emoji/font/README.md)) | CC BY 4.0 |
 | `examples/*.json` | Example genograms in Genogram JSON | CC BY 4.0 |
 | `src/` | TypeScript: types, schema, validator, layout, renderer, GEDCOM 7 export | MIT |
 | `docs/gedcom-crosswalk.md` | Crosswalk between Genogram JSON and GEDCOM 7.0 / 5.5.1 | CC BY 4.0 |

@@ -11,6 +11,7 @@ Slack and Discord, in full colour on a white tile so they read in light and dark
 | `open-genogram-notation-emoji-discord.zip` | 177 PNGs with Discord-safe names, e.g. `:ogn_person_female:` (a few long ids are shortened, see `emoji.json`) |
 | `open-genogram-notation-emoji-discord-starter-50.zip` | The 50 most used symbols, for a Discord server without boosts (50 emoji slots) |
 | `png/`, `svg/` | Every emoji as a 128x128 PNG and as SVG, named by symbol id |
+| `font/` | A colour emoji font with every symbol on its own character (see [font/README.md](font/README.md)) |
 | `emoji.json` | Each symbol id with its Slack and Discord name, meaning and guide link |
 
 The ids match `../dist/genogram-symbols.json`, so `:ogn-emotional-hostile:` is the symbol
