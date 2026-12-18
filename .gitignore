@@ -3,3 +3,5 @@ lib/
 test/out/
 *.tgz
 .DS_Store
+emoji/slack/
+emoji/discord/

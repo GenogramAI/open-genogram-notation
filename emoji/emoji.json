@@ -1,0 +1,1602 @@
+{
+ "name": "Open Genogram Notation emoji",
+ "version": "1.0.2",
+ "license": "CC BY 4.0",
+ "attribution": "Genogram symbols from GenogramAI (Open Genogram Notation, https://genogramai.com/notation)",
+ "count": 177,
+ "emoji": [
+  {
+   "id": "person-male",
+   "name": "Male",
+   "category": "person",
+   "slack": ":ogn-person-male:",
+   "discord": ":ogn_person_male:",
+   "meaning": "A male person.",
+   "url": "https://genogramai.com/guide/genogram-symbols/male-symbol"
+  },
+  {
+   "id": "person-female",
+   "name": "Female",
+   "category": "person",
+   "slack": ":ogn-person-female:",
+   "discord": ":ogn_person_female:",
+   "meaning": "A female person.",
+   "url": "https://genogramai.com/guide/genogram-symbols/female-symbol"
+  },
+  {
+   "id": "person-trans-male",
+   "name": "Trans Male",
+   "category": "person",
+   "slack": ":ogn-person-trans-male:",
+   "discord": ":ogn_person_trans_male:",
+   "meaning": "A transgender man.",
+   "url": "https://genogramai.com/guide/genogram-symbols#person-symbols"
+  },
+  {
+   "id": "person-trans-female",
+   "name": "Trans Female",
+   "category": "person",
+   "slack": ":ogn-person-trans-female:",
+   "discord": ":ogn_person_trans_female:",
+   "meaning": "A transgender woman.",
+   "url": "https://genogramai.com/guide/genogram-symbols#person-symbols"
+  },
+  {
+   "id": "person-nonbinary",
+   "name": "Non-Binary",
+   "category": "person",
+   "slack": ":ogn-person-nonbinary:",
+   "discord": ":ogn_person_nonbinary:",
+   "meaning": "A person whose gender identity is neither man nor woman.",
+   "url": "https://genogramai.com/guide/genogram-symbols#person-symbols"
+  },
+  {
+   "id": "person-intersex",
+   "name": "Intersex",
+   "category": "person",
+   "slack": ":ogn-person-intersex:",
+   "discord": ":ogn_person_intersex:",
+   "meaning": "A person born with sex characteristics that do not fit typical male or female definitions.",
+   "url": "https://genogramai.com/guide/genogram-symbols#person-symbols"
+  },
+  {
+   "id": "person-unknown",
+   "name": "Unknown",
+   "category": "person",
+   "slack": ":ogn-person-unknown:",
+   "discord": ":ogn_person_unknown:",
+   "meaning": "A person whose sex or gender is not known.",
+   "url": "https://genogramai.com/guide/genogram-symbols#person-symbols"
+  },
+  {
+   "id": "person-other",
+   "name": "Other",
+   "category": "person",
+   "slack": ":ogn-person-other:",
+   "discord": ":ogn_person_other:",
+   "meaning": "A gender identity not covered by the other symbols.",
+   "url": "https://genogramai.com/guide/genogram-symbols#person-symbols"
+  },
+  {
+   "id": "person-pet",
+   "name": "Pet",
+   "category": "person",
+   "slack": ":ogn-person-pet:",
+   "discord": ":ogn_person_pet:",
+   "meaning": "A pet that matters to the family.",
+   "url": "https://genogramai.com/symbols/pets"
+  },
+  {
+   "id": "marker-index-person",
+   "name": "Index person (ring)",
+   "category": "person-marker",
+   "slack": ":ogn-marker-index-person:",
+   "discord": ":ogn_marker_index_person:",
+   "meaning": "The person the genogram is about: the client, identified patient or student.",
+   "url": "https://genogramai.com/symbols/index-person"
+  },
+  {
+   "id": "marker-index-person-filled",
+   "name": "Index person (filled)",
+   "category": "person-marker",
+   "slack": ":ogn-marker-index-person-filled:",
+   "discord": ":ogn_marker_index_person_filled:",
+   "meaning": "The person the genogram is about, in the alternative marker style.",
+   "url": "https://genogramai.com/symbols/index-person"
+  },
+  {
+   "id": "marker-orientation-lgbq",
+   "name": "Sexual orientation: gay, lesbian, bisexual, pansexual or queer",
+   "category": "person-marker",
+   "slack": ":ogn-marker-orientation-lgbq:",
+   "discord": ":ogn_marker_orientation_lgbq:",
+   "meaning": "The person is gay, lesbian, bisexual, pansexual or queer. The label names which.",
+   "url": "https://genogramai.com/guide/genogram-symbols#sexual-orientation"
+  },
+  {
+   "id": "marker-orientation-asexual",
+   "name": "Sexual orientation: asexual",
+   "category": "person-marker",
+   "slack": ":ogn-marker-orientation-asexual:",
+   "discord": ":ogn_marker_orientation_asexual:",
+   "meaning": "The person is asexual.",
+   "url": "https://genogramai.com/guide/genogram-symbols#sexual-orientation"
+  },
+  {
+   "id": "marker-orientation-unknown",
+   "name": "Sexual orientation: unknown",
+   "category": "person-marker",
+   "slack": ":ogn-marker-orientation-unknown:",
+   "discord": ":ogn_marker_orientation_unknown:",
+   "meaning": "The person's sexual orientation is unknown or uncertain.",
+   "url": "https://genogramai.com/guide/genogram-symbols#sexual-orientation"
+  },
+  {
+   "id": "status-alive",
+   "name": "Alive",
+   "category": "status",
+   "slack": ":ogn-status-alive:",
+   "discord": ":ogn_status_alive:",
+   "meaning": "The person is living.",
+   "url": "https://genogramai.com/guide/genogram-symbols#life-status"
+  },
+  {
+   "id": "status-deceased",
+   "name": "Deceased",
+   "category": "status",
+   "slack": ":ogn-status-deceased:",
+   "discord": ":ogn_status_deceased:",
+   "meaning": "The person has died.",
+   "url": "https://genogramai.com/guide/genogram-symbols/deceased-symbol"
+  },
+  {
+   "id": "status-pregnancy",
+   "name": "Pregnancy",
+   "category": "status",
+   "slack": ":ogn-status-pregnancy:",
+   "discord": ":ogn_status_pregnancy:",
+   "meaning": "A current pregnancy.",
+   "url": "https://genogramai.com/symbols/pregnancy-loss"
+  },
+  {
+   "id": "status-miscarriage",
+   "name": "Miscarriage",
+   "category": "status",
+   "slack": ":ogn-status-miscarriage:",
+   "discord": ":ogn_status_miscarriage:",
+   "meaning": "A pregnancy that ended in miscarriage.",
+   "url": "https://genogramai.com/guide/genogram-symbols/miscarriage-symbol"
+  },
+  {
+   "id": "status-abortion",
+   "name": "Abortion",
+   "category": "status",
+   "slack": ":ogn-status-abortion:",
+   "discord": ":ogn_status_abortion:",
+   "meaning": "A pregnancy that was ended by an induced abortion.",
+   "url": "https://genogramai.com/symbols/pregnancy-loss"
+  },
+  {
+   "id": "status-stillbirth",
+   "name": "Stillbirth",
+   "category": "status",
+   "slack": ":ogn-status-stillbirth:",
+   "discord": ":ogn_status_stillbirth:",
+   "meaning": "A baby who died before or during birth.",
+   "url": "https://genogramai.com/guide/genogram-symbols/stillbirth-symbol"
+  },
+  {
+   "id": "relationship-dating",
+   "name": "Dating",
+   "category": "partner",
+   "slack": ":ogn-relationship-dating:",
+   "discord": ":ogn_relationship_dating:",
+   "meaning": "A dating or short-term romantic relationship.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-cohabitation",
+   "name": "Cohabitation",
+   "category": "partner",
+   "slack": ":ogn-relationship-cohabitation:",
+   "discord": ":ogn_relationship_cohabitation:",
+   "meaning": "A couple living together without being married.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-engagement",
+   "name": "Engagement",
+   "category": "partner",
+   "slack": ":ogn-relationship-engagement:",
+   "discord": ":ogn_relationship_engagement:",
+   "meaning": "An engaged couple.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-marriage",
+   "name": "Marriage",
+   "category": "partner",
+   "slack": ":ogn-relationship-marriage:",
+   "discord": ":ogn_relationship_marriage:",
+   "meaning": "A married couple.",
+   "url": "https://genogramai.com/guide/genogram-symbols/marriage-symbol"
+  },
+  {
+   "id": "relationship-life-partner",
+   "name": "Life Partner",
+   "category": "partner",
+   "slack": ":ogn-relationship-life-partner:",
+   "discord": ":ogn_relationship_life_partner:",
+   "meaning": "A committed long-term partnership without marriage.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-unknown",
+   "name": "Unknown",
+   "category": "partner",
+   "slack": ":ogn-relationship-unknown:",
+   "discord": ":ogn_relationship_unknown:",
+   "meaning": "Two people had a child together but the nature of their relationship is unknown.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-physical-separation",
+   "name": "Physical Separation",
+   "category": "partner",
+   "slack": ":ogn-relationship-physical-separation:",
+   "discord": ":ogn_physical_separation:",
+   "meaning": "A couple who live apart without a legal separation.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-separation",
+   "name": "Legal Separation",
+   "category": "partner",
+   "slack": ":ogn-relationship-separation:",
+   "discord": ":ogn_relationship_separation:",
+   "meaning": "A separated couple (legally separated).",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-divorce",
+   "name": "Divorce",
+   "category": "partner",
+   "slack": ":ogn-relationship-divorce:",
+   "discord": ":ogn_relationship_divorce:",
+   "meaning": "A divorced couple.",
+   "url": "https://genogramai.com/guide/genogram-symbols/divorce-symbol"
+  },
+  {
+   "id": "relationship-remarriage",
+   "name": "Remarried",
+   "category": "partner",
+   "slack": ":ogn-relationship-remarriage:",
+   "discord": ":ogn_relationship_remarriage:",
+   "meaning": "A couple who divorced and then married each other again.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-annulment",
+   "name": "Annulment",
+   "category": "partner",
+   "slack": ":ogn-relationship-annulment:",
+   "discord": ":ogn_relationship_annulment:",
+   "meaning": "A marriage that was annulled.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-widowed",
+   "name": "Widowed",
+   "category": "partner",
+   "slack": ":ogn-relationship-widowed:",
+   "discord": ":ogn_relationship_widowed:",
+   "meaning": "A marriage that ended because one partner died.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-affair",
+   "name": "Affair",
+   "category": "partner",
+   "slack": ":ogn-relationship-affair:",
+   "discord": ":ogn_relationship_affair:",
+   "meaning": "An affair (a secret or extramarital sexual relationship).",
+   "url": "https://genogramai.com/symbols/affair"
+  },
+  {
+   "id": "relationship-affair-separation",
+   "name": "Affair / Separation",
+   "category": "partner",
+   "slack": ":ogn-relationship-affair-separation:",
+   "discord": ":ogn_affair_separation:",
+   "meaning": "An affair relationship that has separated.",
+   "url": "https://genogramai.com/symbols/affair"
+  },
+  {
+   "id": "relationship-affair-divorce",
+   "name": "Affair / Divorce",
+   "category": "partner",
+   "slack": ":ogn-relationship-affair-divorce:",
+   "discord": ":ogn_relationship_affair_divorce:",
+   "meaning": "An affair relationship that ended like a divorce (for example after the pair married).",
+   "url": "https://genogramai.com/symbols/affair"
+  },
+  {
+   "id": "relationship-affair-married",
+   "name": "Affair / Married",
+   "category": "partner",
+   "slack": ":ogn-relationship-affair-married:",
+   "discord": ":ogn_relationship_affair_married:",
+   "meaning": "A marriage in which there has been an affair, shown on the marriage line itself.",
+   "url": "https://genogramai.com/symbols/affair"
+  },
+  {
+   "id": "relationship-one-night-stand",
+   "name": "One Night Stand",
+   "category": "partner",
+   "slack": ":ogn-relationship-one-night-stand:",
+   "discord": ":ogn_one_night_stand:",
+   "meaning": "A brief sexual encounter, often one that produced a child.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-rape",
+   "name": "Rape",
+   "category": "partner",
+   "slack": ":ogn-relationship-rape:",
+   "discord": ":ogn_relationship_rape:",
+   "meaning": "A child was conceived through rape, or a rape is part of the family history.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-reconciled",
+   "name": "Reconciled",
+   "category": "couple-status",
+   "slack": ":ogn-relationship-reconciled:",
+   "discord": ":ogn_relationship_reconciled:",
+   "meaning": "A couple who separated and then got back together.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-cohabitation-ended",
+   "name": "Cohabitation (ended)",
+   "category": "couple-status",
+   "slack": ":ogn-relationship-cohabitation-ended:",
+   "discord": ":ogn_cohabitation_ended:",
+   "meaning": "A cohabitation relationship that has ended without a marriage.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-life-partner-ended",
+   "name": "Life Partner (ended)",
+   "category": "couple-status",
+   "slack": ":ogn-relationship-life-partner-ended:",
+   "discord": ":ogn_life_partner_ended:",
+   "meaning": "A life partner relationship that has ended without a marriage.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-engagement-ended",
+   "name": "Engagement (ended)",
+   "category": "couple-status",
+   "slack": ":ogn-relationship-engagement-ended:",
+   "discord": ":ogn_engagement_ended:",
+   "meaning": "A engagement relationship that has ended without a marriage.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "relationship-dating-ended",
+   "name": "Dating (ended)",
+   "category": "couple-status",
+   "slack": ":ogn-relationship-dating-ended:",
+   "discord": ":ogn_relationship_dating_ended:",
+   "meaning": "A dating relationship that has ended without a marriage.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "child-biological",
+   "name": "Biological",
+   "category": "child",
+   "slack": ":ogn-child-biological:",
+   "discord": ":ogn_child_biological:",
+   "meaning": "A biological child of the couple.",
+   "url": "https://genogramai.com/guide/genogram-symbols#child-connections"
+  },
+  {
+   "id": "child-adopted",
+   "name": "Adopted",
+   "category": "child",
+   "slack": ":ogn-child-adopted:",
+   "discord": ":ogn_child_adopted:",
+   "meaning": "A child adopted by the couple.",
+   "url": "https://genogramai.com/guide/genogram-symbols/adoption-symbol"
+  },
+  {
+   "id": "child-foster",
+   "name": "Foster",
+   "category": "child",
+   "slack": ":ogn-child-foster:",
+   "discord": ":ogn_child_foster:",
+   "meaning": "A child in the couple's foster care.",
+   "url": "https://genogramai.com/symbols/adoption-foster"
+  },
+  {
+   "id": "child-step",
+   "name": "Step Child",
+   "category": "child",
+   "slack": ":ogn-child-step:",
+   "discord": ":ogn_child_step:",
+   "meaning": "A stepchild: the child of one partner, raised in this couple's home.",
+   "url": "https://genogramai.com/symbols/step-family"
+  },
+  {
+   "id": "child-surrogate",
+   "name": "Surrogate",
+   "category": "child",
+   "slack": ":ogn-child-surrogate:",
+   "discord": ":ogn_child_surrogate:",
+   "meaning": "A child born through surrogacy.",
+   "url": "https://genogramai.com/guide/genogram-symbols#child-connections"
+  },
+  {
+   "id": "child-sperm-donor",
+   "name": "Sperm Donor",
+   "category": "child",
+   "slack": ":ogn-child-sperm-donor:",
+   "discord": ":ogn_child_sperm_donor:",
+   "meaning": "A child conceived with donor sperm.",
+   "url": "https://genogramai.com/guide/genogram-symbols#child-connections"
+  },
+  {
+   "id": "child-egg-donor",
+   "name": "Egg Donor",
+   "category": "child",
+   "slack": ":ogn-child-egg-donor:",
+   "discord": ":ogn_child_egg_donor:",
+   "meaning": "A child conceived with a donor egg.",
+   "url": "https://genogramai.com/guide/genogram-symbols#child-connections"
+  },
+  {
+   "id": "twins-fraternal",
+   "name": "Fraternal Twins",
+   "category": "twins",
+   "slack": ":ogn-twins-fraternal:",
+   "discord": ":ogn_twins_fraternal:",
+   "meaning": "Non-identical (fraternal) twins.",
+   "url": "https://genogramai.com/guide/genogram-symbols/twin-symbol"
+  },
+  {
+   "id": "twins-identical",
+   "name": "Identical Twins",
+   "category": "twins",
+   "slack": ":ogn-twins-identical:",
+   "discord": ":ogn_twins_identical:",
+   "meaning": "Identical (monozygotic) twins.",
+   "url": "https://genogramai.com/guide/genogram-symbols/twin-symbol"
+  },
+  {
+   "id": "link-birth-parents",
+   "name": "Birth parents",
+   "category": "family-link",
+   "slack": ":ogn-link-birth-parents:",
+   "discord": ":ogn_link_birth_parents:",
+   "meaning": "The birth parents of an adopted or fostered child.",
+   "url": "https://genogramai.com/guide/genogram-symbols/adoption-symbol"
+  },
+  {
+   "id": "link-institution",
+   "name": "Institution",
+   "category": "family-link",
+   "slack": ":ogn-link-institution:",
+   "discord": ":ogn_link_institution:",
+   "meaning": "A period a person spent in an institution: prison, rehab, a psychiatric hospital, a nursing home, foster care, a shelter, the military or a boarding school.",
+   "url": "https://genogramai.com/guide/genogram-symbols#other-markers"
+  },
+  {
+   "id": "link-pet-owner",
+   "name": "Pet Owner",
+   "category": "family-link",
+   "slack": ":ogn-link-pet-owner:",
+   "discord": ":ogn_link_pet_owner:",
+   "meaning": "Connects a pet to its owner or household.",
+   "url": "https://genogramai.com/symbols/pets"
+  },
+  {
+   "id": "link-sibling",
+   "name": "Sibling bracket",
+   "category": "family-link",
+   "slack": ":ogn-link-sibling:",
+   "discord": ":ogn_link_sibling:",
+   "meaning": "Joins siblings whose parents are not drawn on the chart.",
+   "url": "https://genogramai.com/symbols/half-siblings"
+  },
+  {
+   "id": "link-other-association",
+   "name": "Other Association",
+   "category": "family-link",
+   "slack": ":ogn-link-other-association:",
+   "discord": ":ogn_link_other_association:",
+   "meaning": "A link to someone outside the family (a friend, mentor, neighbour) that is not an emotional line.",
+   "url": "https://genogramai.com/guide/genogram-symbols#family-relationships"
+  },
+  {
+   "id": "link-lived-with",
+   "name": "Lived with (years)",
+   "category": "family-link",
+   "slack": ":ogn-link-lived-with:",
+   "discord": ":ogn_link_lived_with:",
+   "meaning": "The years a child lived with these parents.",
+   "url": "https://genogramai.com/guide/genogram-symbols#child-connections"
+  },
+  {
+   "id": "immigration-single",
+   "name": "Multicultural (single squiggle)",
+   "category": "immigration",
+   "slack": ":ogn-immigration-single:",
+   "discord": ":ogn_immigration_single:",
+   "meaning": "The person has lived in two or more cultures.",
+   "url": "https://genogramai.com/guide/genogram-symbols/immigration-symbol"
+  },
+  {
+   "id": "immigration-double",
+   "name": "Immigrant (double squiggle)",
+   "category": "immigration",
+   "slack": ":ogn-immigration-double:",
+   "discord": ":ogn_immigration_double:",
+   "meaning": "The person immigrated to another country.",
+   "url": "https://genogramai.com/guide/genogram-symbols/immigration-symbol"
+  },
+  {
+   "id": "emotional-connected",
+   "name": "Connected",
+   "category": "emotional",
+   "slack": ":ogn-emotional-connected:",
+   "discord": ":ogn_emotional_connected:",
+   "meaning": "An emotional connection whose quality is not specified.",
+   "url": "https://genogramai.com/guide/genogram-symbols/connected-relationship"
+  },
+  {
+   "id": "emotional-harmony",
+   "name": "Harmony",
+   "category": "emotional",
+   "slack": ":ogn-emotional-harmony:",
+   "discord": ":ogn_emotional_harmony:",
+   "meaning": "A balanced, peaceful relationship.",
+   "url": "https://genogramai.com/guide/genogram-symbols/harmony-relationship"
+  },
+  {
+   "id": "emotional-friendship",
+   "name": "Friendship",
+   "category": "emotional",
+   "slack": ":ogn-emotional-friendship:",
+   "discord": ":ogn_emotional_friendship:",
+   "meaning": "A friendship: a supportive bond, often outside the family.",
+   "url": "https://genogramai.com/guide/genogram-symbols/friendship-relationship"
+  },
+  {
+   "id": "emotional-close",
+   "name": "Close",
+   "category": "emotional",
+   "slack": ":ogn-emotional-close:",
+   "discord": ":ogn_emotional_close:",
+   "meaning": "A close, warm bond with healthy boundaries.",
+   "url": "https://genogramai.com/guide/genogram-symbols/close-relationship"
+  },
+  {
+   "id": "emotional-love",
+   "name": "Love",
+   "category": "emotional",
+   "slack": ":ogn-emotional-love:",
+   "discord": ":ogn_emotional_love:",
+   "meaning": "Love and deep affection.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-in-love",
+   "name": "In Love",
+   "category": "emotional",
+   "slack": ":ogn-emotional-in-love:",
+   "discord": ":ogn_emotional_in_love:",
+   "meaning": "Mutual romantic love.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-attachment",
+   "name": "Attachment",
+   "category": "emotional",
+   "slack": ":ogn-emotional-attachment:",
+   "discord": ":ogn_emotional_attachment:",
+   "meaning": "A secure, ongoing emotional tie.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-fused",
+   "name": "Fused",
+   "category": "emotional",
+   "slack": ":ogn-emotional-fused:",
+   "discord": ":ogn_emotional_fused:",
+   "meaning": "A fused or enmeshed bond: over-involved, with blurred boundaries.",
+   "url": "https://genogramai.com/guide/genogram-symbols/fused-relationship"
+  },
+  {
+   "id": "emotional-limerence",
+   "name": "Limerence",
+   "category": "emotional",
+   "slack": ":ogn-emotional-limerence:",
+   "discord": ":ogn_emotional_limerence:",
+   "meaning": "One-sided infatuation.",
+   "url": "https://genogramai.com/guide/genogram-symbols/limerence-relationship"
+  },
+  {
+   "id": "emotional-conflict",
+   "name": "Conflict",
+   "category": "emotional",
+   "slack": ":ogn-emotional-conflict:",
+   "discord": ":ogn_emotional_conflict:",
+   "meaning": "Active tension and arguments.",
+   "url": "https://genogramai.com/guide/genogram-symbols/conflict-relationship"
+  },
+  {
+   "id": "emotional-hostile",
+   "name": "Hostile",
+   "category": "emotional",
+   "slack": ":ogn-emotional-hostile:",
+   "discord": ":ogn_emotional_hostile:",
+   "meaning": "Open hostility and antagonism.",
+   "url": "https://genogramai.com/guide/genogram-symbols/hostile-relationship"
+  },
+  {
+   "id": "emotional-violence",
+   "name": "Violence",
+   "category": "emotional",
+   "slack": ":ogn-emotional-violence:",
+   "discord": ":ogn_emotional_violence:",
+   "meaning": "Physical violence or the threat of it.",
+   "url": "https://genogramai.com/guide/genogram-symbols/violence-relationship"
+  },
+  {
+   "id": "emotional-hate",
+   "name": "Hate",
+   "category": "emotional",
+   "slack": ":ogn-emotional-hate:",
+   "discord": ":ogn_emotional_hate:",
+   "meaning": "Deep-seated animosity.",
+   "url": "https://genogramai.com/guide/genogram-symbols/hate-relationship"
+  },
+  {
+   "id": "emotional-distrust",
+   "name": "Distrust",
+   "category": "emotional",
+   "slack": ":ogn-emotional-distrust:",
+   "discord": ":ogn_emotional_distrust:",
+   "meaning": "Suspicion and withheld trust.",
+   "url": "https://genogramai.com/guide/genogram-symbols/distrust-relationship"
+  },
+  {
+   "id": "emotional-fused-conflict",
+   "name": "Fused & Conflict",
+   "category": "emotional",
+   "slack": ":ogn-emotional-fused-conflict:",
+   "discord": ":ogn_emotional_fused_conflict:",
+   "meaning": "Enmeshed and actively conflictual at the same time.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-close-hostile",
+   "name": "Close & Hostile",
+   "category": "emotional",
+   "slack": ":ogn-emotional-close-hostile:",
+   "discord": ":ogn_emotional_close_hostile:",
+   "meaning": "Close yet openly hostile.",
+   "url": "https://genogramai.com/guide/genogram-symbols/close-hostile-relationship"
+  },
+  {
+   "id": "emotional-distant-hostile",
+   "name": "Distant & Hostile",
+   "category": "emotional",
+   "slack": ":ogn-emotional-distant-hostile:",
+   "discord": ":ogn_emotional_distant_hostile:",
+   "meaning": "Distant and hostile.",
+   "url": "https://genogramai.com/guide/genogram-symbols/distant-hostile-relationship"
+  },
+  {
+   "id": "emotional-fused-hostile",
+   "name": "Fused & Hostile",
+   "category": "emotional",
+   "slack": ":ogn-emotional-fused-hostile:",
+   "discord": ":ogn_emotional_fused_hostile:",
+   "meaning": "Enmeshed with open hostility.",
+   "url": "https://genogramai.com/guide/genogram-symbols/fused-hostile-relationship"
+  },
+  {
+   "id": "emotional-fused-violence",
+   "name": "Fused & Violence",
+   "category": "emotional",
+   "slack": ":ogn-emotional-fused-violence:",
+   "discord": ":ogn_emotional_fused_violence:",
+   "meaning": "Enmeshed with physical violence.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-close-violence",
+   "name": "Close & Violence",
+   "category": "emotional",
+   "slack": ":ogn-emotional-close-violence:",
+   "discord": ":ogn_emotional_close_violence:",
+   "meaning": "Close, with physical violence.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-distant-violence",
+   "name": "Distant & Violence",
+   "category": "emotional",
+   "slack": ":ogn-emotional-distant-violence:",
+   "discord": ":ogn_emotional_distant_violence:",
+   "meaning": "Distant, with violence.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-indifferent",
+   "name": "Indifferent",
+   "category": "emotional",
+   "slack": ":ogn-emotional-indifferent:",
+   "discord": ":ogn_emotional_indifferent:",
+   "meaning": "No emotional investment either way.",
+   "url": "https://genogramai.com/guide/genogram-symbols/indifferent-relationship"
+  },
+  {
+   "id": "emotional-distant",
+   "name": "Distant",
+   "category": "emotional",
+   "slack": ":ogn-emotional-distant:",
+   "discord": ":ogn_emotional_distant:",
+   "meaning": "Emotional distance; little contact or warmth.",
+   "url": "https://genogramai.com/guide/genogram-symbols/distant-relationship"
+  },
+  {
+   "id": "emotional-estranged",
+   "name": "Cutoff",
+   "category": "emotional",
+   "slack": ":ogn-emotional-estranged:",
+   "discord": ":ogn_emotional_estranged:",
+   "meaning": "An emotional cutoff: contact deliberately broken off.",
+   "url": "https://genogramai.com/guide/genogram-symbols/cutoff-relationship"
+  },
+  {
+   "id": "emotional-cutoff-repaired",
+   "name": "Cutoff Repaired",
+   "category": "emotional",
+   "slack": ":ogn-emotional-cutoff-repaired:",
+   "discord": ":ogn_emotional_cutoff_repaired:",
+   "meaning": "A cutoff that has since been repaired.",
+   "url": "https://genogramai.com/guide/genogram-symbols/cutoff-repaired"
+  },
+  {
+   "id": "emotional-never-met",
+   "name": "Never Met",
+   "category": "emotional",
+   "slack": ":ogn-emotional-never-met:",
+   "discord": ":ogn_emotional_never_met:",
+   "meaning": "The two people never met.",
+   "url": "https://genogramai.com/guide/genogram-symbols/never-met-relationship"
+  },
+  {
+   "id": "emotional-abuse",
+   "name": "Abuse",
+   "category": "emotional",
+   "slack": ":ogn-emotional-abuse:",
+   "discord": ":ogn_emotional_abuse:",
+   "meaning": "Abuse of an unspecified kind, from one person to another.",
+   "url": "https://genogramai.com/guide/genogram-symbols/abuse-relationship"
+  },
+  {
+   "id": "emotional-abuse-physical",
+   "name": "Physical Abuse",
+   "category": "emotional",
+   "slack": ":ogn-emotional-abuse-physical:",
+   "discord": ":ogn_emotional_abuse_physical:",
+   "meaning": "Physical abuse, from the person who harms to the person harmed.",
+   "url": "https://genogramai.com/guide/genogram-symbols/abuse-relationship"
+  },
+  {
+   "id": "emotional-abuse-emotional",
+   "name": "Emotional Abuse",
+   "category": "emotional",
+   "slack": ":ogn-emotional-abuse-emotional:",
+   "discord": ":ogn_emotional_abuse_emotional:",
+   "meaning": "Emotional or psychological abuse.",
+   "url": "https://genogramai.com/guide/genogram-symbols/abuse-relationship"
+  },
+  {
+   "id": "emotional-abuse-sexual",
+   "name": "Sexual Abuse",
+   "category": "emotional",
+   "slack": ":ogn-emotional-abuse-sexual:",
+   "discord": ":ogn_emotional_abuse_sexual:",
+   "meaning": "Sexual abuse.",
+   "url": "https://genogramai.com/guide/genogram-symbols/abuse-relationship"
+  },
+  {
+   "id": "emotional-neglect-physical",
+   "name": "Physical Neglect",
+   "category": "emotional",
+   "slack": ":ogn-emotional-neglect-physical:",
+   "discord": ":ogn_emotional_neglect_physical:",
+   "meaning": "Physical neglect: food, care or shelter withheld.",
+   "url": "https://genogramai.com/guide/genogram-symbols/neglect-relationship"
+  },
+  {
+   "id": "emotional-neglect-emotional",
+   "name": "Emotional Neglect",
+   "category": "emotional",
+   "slack": ":ogn-emotional-neglect-emotional:",
+   "discord": ":ogn_emotional_neglect_emotional:",
+   "meaning": "Emotional neglect: warmth and attention withheld.",
+   "url": "https://genogramai.com/guide/genogram-symbols/neglect-relationship"
+  },
+  {
+   "id": "emotional-control",
+   "name": "Control",
+   "category": "emotional",
+   "slack": ":ogn-emotional-control:",
+   "discord": ":ogn_emotional_control:",
+   "meaning": "Controlling behaviour, from the controller to the person controlled.",
+   "url": "https://genogramai.com/guide/genogram-symbols/control-relationship"
+  },
+  {
+   "id": "emotional-manipulative",
+   "name": "Manipulative",
+   "category": "emotional",
+   "slack": ":ogn-emotional-manipulative:",
+   "discord": ":ogn_emotional_manipulative:",
+   "meaning": "Covert manipulation of one person by another.",
+   "url": "https://genogramai.com/guide/genogram-symbols/manipulative-relationship"
+  },
+  {
+   "id": "emotional-caretaker",
+   "name": "Caretaker",
+   "category": "emotional",
+   "slack": ":ogn-emotional-caretaker:",
+   "discord": ":ogn_emotional_caretaker:",
+   "meaning": "One person takes care of the other.",
+   "url": "https://genogramai.com/guide/genogram-symbols/caretaker-relationship"
+  },
+  {
+   "id": "emotional-focused-on",
+   "name": "Focused On",
+   "category": "emotional",
+   "slack": ":ogn-emotional-focused-on:",
+   "discord": ":ogn_emotional_focused_on:",
+   "meaning": "One person's attention is focused on the other.",
+   "url": "https://genogramai.com/guide/genogram-symbols/focused-on-relationship"
+  },
+  {
+   "id": "emotional-focused-on-negatively",
+   "name": "Focused On Negatively",
+   "category": "emotional",
+   "slack": ":ogn-emotional-focused-on-negatively:",
+   "discord": ":ogn_focused_on_negatively:",
+   "meaning": "Critical or blaming focus on one person.",
+   "url": "https://genogramai.com/guide/genogram-symbols/focused-on-negatively"
+  },
+  {
+   "id": "emotional-fan-admirer",
+   "name": "Fan / Admirer",
+   "category": "emotional",
+   "slack": ":ogn-emotional-fan-admirer:",
+   "discord": ":ogn_emotional_fan_admirer:",
+   "meaning": "Admiration of one person by another.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-jealous",
+   "name": "Jealous",
+   "category": "emotional",
+   "slack": ":ogn-emotional-jealous:",
+   "discord": ":ogn_emotional_jealous:",
+   "meaning": "Jealousy or envy toward another person.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "emotional-influence",
+   "name": "Influence",
+   "category": "emotional",
+   "slack": ":ogn-emotional-influence:",
+   "discord": ":ogn_emotional_influence:",
+   "meaning": "One person strongly shapes the other's choices.",
+   "url": "https://genogramai.com/guide/genogram-symbols#emotional-dynamics"
+  },
+  {
+   "id": "medical-heart",
+   "name": "Heart/Cardio",
+   "category": "medical-category",
+   "slack": ":ogn-medical-heart:",
+   "discord": ":ogn_medical_heart:",
+   "meaning": "Heart and cardiovascular disease.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-cancer",
+   "name": "Cancer",
+   "category": "medical-category",
+   "slack": ":ogn-medical-cancer:",
+   "discord": ":ogn_medical_cancer:",
+   "meaning": "Cancer of any kind.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-diabetes",
+   "name": "Diabetes",
+   "category": "medical-category",
+   "slack": ":ogn-medical-diabetes:",
+   "discord": ":ogn_medical_diabetes:",
+   "meaning": "Diabetes.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-mental-health",
+   "name": "Mental Health",
+   "category": "medical-category",
+   "slack": ":ogn-medical-mental-health:",
+   "discord": ":ogn_medical_mental_health:",
+   "meaning": "A mental health condition not covered by a more specific category.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-substance",
+   "name": "Substance Use",
+   "category": "medical-category",
+   "slack": ":ogn-medical-substance:",
+   "discord": ":ogn_medical_substance:",
+   "meaning": "Drug misuse or addiction.",
+   "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol"
+  },
+  {
+   "id": "medical-alcohol",
+   "name": "Alcohol",
+   "category": "medical-category",
+   "slack": ":ogn-medical-alcohol:",
+   "discord": ":ogn_medical_alcohol:",
+   "meaning": "Alcohol misuse or alcoholism.",
+   "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol"
+  },
+  {
+   "id": "medical-neurological",
+   "name": "Neurological",
+   "category": "medical-category",
+   "slack": ":ogn-medical-neurological:",
+   "discord": ":ogn_medical_neurological:",
+   "meaning": "Neurological conditions such as dementia, epilepsy or Parkinson's.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-respiratory",
+   "name": "Respiratory",
+   "category": "medical-category",
+   "slack": ":ogn-medical-respiratory:",
+   "discord": ":ogn_medical_respiratory:",
+   "meaning": "Respiratory conditions such as asthma or COPD.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-autoimmune",
+   "name": "Autoimmune",
+   "category": "medical-category",
+   "slack": ":ogn-medical-autoimmune:",
+   "discord": ":ogn_medical_autoimmune:",
+   "meaning": "Autoimmune conditions.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-genetic",
+   "name": "Genetic",
+   "category": "medical-category",
+   "slack": ":ogn-medical-genetic:",
+   "discord": ":ogn_medical_genetic:",
+   "meaning": "Genetic or hereditary conditions.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-reproductive",
+   "name": "Reproductive",
+   "category": "medical-category",
+   "slack": ":ogn-medical-reproductive:",
+   "discord": ":ogn_medical_reproductive:",
+   "meaning": "Reproductive and fertility conditions.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-anxiety",
+   "name": "Anxiety",
+   "category": "medical-category",
+   "slack": ":ogn-medical-anxiety:",
+   "discord": ":ogn_medical_anxiety:",
+   "meaning": "Anxiety disorders.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-bipolar",
+   "name": "Bipolar",
+   "category": "medical-category",
+   "slack": ":ogn-medical-bipolar:",
+   "discord": ":ogn_medical_bipolar:",
+   "meaning": "Bipolar disorder.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-depression",
+   "name": "Depression",
+   "category": "medical-category",
+   "slack": ":ogn-medical-depression:",
+   "discord": ":ogn_medical_depression:",
+   "meaning": "Depression.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-ptsd",
+   "name": "PTSD",
+   "category": "medical-category",
+   "slack": ":ogn-medical-ptsd:",
+   "discord": ":ogn_medical_ptsd:",
+   "meaning": "Post-traumatic stress disorder.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-other",
+   "name": "Other",
+   "category": "medical-category",
+   "slack": ":ogn-medical-other:",
+   "discord": ":ogn_medical_other:",
+   "meaning": "Any condition without its own category; label it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-ocd",
+   "name": "OCD",
+   "category": "medical-category",
+   "slack": ":ogn-medical-ocd:",
+   "discord": ":ogn_medical_ocd:",
+   "meaning": "Obsessive-compulsive disorder.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-adhd",
+   "name": "ADHD",
+   "category": "medical-category",
+   "slack": ":ogn-medical-adhd:",
+   "discord": ":ogn_medical_adhd:",
+   "meaning": "Attention deficit hyperactivity disorder.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-eating-disorder",
+   "name": "Eating Disorder",
+   "category": "medical-category",
+   "slack": ":ogn-medical-eating-disorder:",
+   "discord": ":ogn_medical_eating_disorder:",
+   "meaning": "Eating disorders.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-schizophrenia",
+   "name": "Schizophrenia",
+   "category": "medical-category",
+   "slack": ":ogn-medical-schizophrenia:",
+   "discord": ":ogn_medical_schizophrenia:",
+   "meaning": "Schizophrenia and psychotic disorders.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-trauma",
+   "name": "Trauma",
+   "category": "medical-category",
+   "slack": ":ogn-medical-trauma:",
+   "discord": ":ogn_medical_trauma:",
+   "meaning": "Significant trauma.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-learning-disability",
+   "name": "Learning Disability",
+   "category": "medical-category",
+   "slack": ":ogn-medical-learning-disability:",
+   "discord": ":ogn_medical_learning_disability:",
+   "meaning": "Learning disabilities.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-shading-illness",
+   "name": "Physical or mental illness",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-illness:",
+   "discord": ":ogn_medical_shading_illness:",
+   "meaning": "The person has a serious physical or mental illness.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-shading-substance",
+   "name": "Alcohol or drug abuse",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-substance:",
+   "discord": ":ogn_medical_shading_substance:",
+   "meaning": "The person abuses alcohol or drugs.",
+   "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol"
+  },
+  {
+   "id": "medical-shading-both",
+   "name": "Illness and substance abuse",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-both:",
+   "discord": ":ogn_medical_shading_both:",
+   "meaning": "The person has an illness and abuses alcohol or drugs.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-shading-suspected",
+   "name": "Suspected substance abuse",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-suspected:",
+   "discord": ":ogn_medical_shading_suspected:",
+   "meaning": "A condition is suspected but not confirmed (shown here for substance abuse).",
+   "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol"
+  },
+  {
+   "id": "medical-shading-remission",
+   "name": "Illness in remission",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-remission:",
+   "discord": ":ogn_medical_shading_remission:",
+   "meaning": "An illness that is in remission.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-shading-substance-recovery",
+   "name": "In recovery from substance abuse",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-substance-recovery:",
+   "discord": ":ogn_substance_recovery:",
+   "meaning": "The person is in recovery from alcohol or drug abuse.",
+   "url": "https://genogramai.com/guide/genogram-symbols/alcoholism-symbol"
+  },
+  {
+   "id": "medical-shading-recovery-with-problems",
+   "name": "In recovery from substance abuse, with physical or mental problems",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-recovery-with-problems:",
+   "discord": ":ogn_recovery_problems:",
+   "meaning": "In recovery from substance abuse while living with a physical or mental illness.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-shading-recovery-both",
+   "name": "In recovery from substance abuse and an illness in remission",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-shading-recovery-both:",
+   "discord": ":ogn_recovery_both:",
+   "meaning": "In recovery from substance abuse, with an illness in remission.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-quadrants",
+   "name": "Quadrant shading",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-quadrants:",
+   "discord": ":ogn_medical_quadrants:",
+   "meaning": "An alternative medical style: each condition gets its own coloured corner of the symbol.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-quadrant-suspected",
+   "name": "Suspected (quadrant style)",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-quadrant-suspected:",
+   "discord": ":ogn_medical_quadrant_suspected:",
+   "meaning": "A suspected, unconfirmed condition in quadrant style.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "medical-quadrant-recovery",
+   "name": "Recovery or remission (quadrant style)",
+   "category": "medical-shading",
+   "slack": ":ogn-medical-quadrant-recovery:",
+   "discord": ":ogn_medical_quadrant_recovery:",
+   "meaning": "A condition in recovery or remission, in quadrant style.",
+   "url": "https://genogramai.com/guide/genogram-symbols#medical-categories"
+  },
+  {
+   "id": "heritage-horizontal",
+   "name": "Heritage pattern: Horizontal",
+   "category": "heritage",
+   "slack": ":ogn-heritage-horizontal:",
+   "discord": ":ogn_heritage_horizontal:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-vertical",
+   "name": "Heritage pattern: Vertical",
+   "category": "heritage",
+   "slack": ":ogn-heritage-vertical:",
+   "discord": ":ogn_heritage_vertical:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-diagonal-right",
+   "name": "Heritage pattern: Diagonal R",
+   "category": "heritage",
+   "slack": ":ogn-heritage-diagonal-right:",
+   "discord": ":ogn_heritage_diagonal_right:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-diagonal-left",
+   "name": "Heritage pattern: Diagonal L",
+   "category": "heritage",
+   "slack": ":ogn-heritage-diagonal-left:",
+   "discord": ":ogn_heritage_diagonal_left:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-crosshatch",
+   "name": "Heritage pattern: Grid",
+   "category": "heritage",
+   "slack": ":ogn-heritage-crosshatch:",
+   "discord": ":ogn_heritage_crosshatch:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-dots",
+   "name": "Heritage pattern: Dots",
+   "category": "heritage",
+   "slack": ":ogn-heritage-dots:",
+   "discord": ":ogn_heritage_dots:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-waves",
+   "name": "Heritage pattern: Waves",
+   "category": "heritage",
+   "slack": ":ogn-heritage-waves:",
+   "discord": ":ogn_heritage_waves:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-braid",
+   "name": "Heritage pattern: Braid",
+   "category": "heritage",
+   "slack": ":ogn-heritage-braid:",
+   "discord": ":ogn_heritage_braid:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-checkerboard",
+   "name": "Heritage pattern: Checker",
+   "category": "heritage",
+   "slack": ":ogn-heritage-checkerboard:",
+   "discord": ":ogn_heritage_checkerboard:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-zigzag",
+   "name": "Heritage pattern: Zigzag",
+   "category": "heritage",
+   "slack": ":ogn-heritage-zigzag:",
+   "discord": ":ogn_heritage_zigzag:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "heritage-diamonds",
+   "name": "Heritage pattern: Diamonds",
+   "category": "heritage",
+   "slack": ":ogn-heritage-diamonds:",
+   "discord": ":ogn_heritage_diamonds:",
+   "meaning": "A cultural or ethnic heritage. Each pattern stands for one heritage you name in the label (for example Irish or Mexican); the key explains it.",
+   "url": "https://genogramai.com/guide/genogram-symbols#cultural-heritage"
+  },
+  {
+   "id": "religion-christianity",
+   "name": "Religion: Christian",
+   "category": "religion",
+   "slack": ":ogn-religion-christianity:",
+   "discord": ":ogn_religion_christianity:",
+   "meaning": "The person's religion or faith is Christian.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-catholic",
+   "name": "Religion: Catholic",
+   "category": "religion",
+   "slack": ":ogn-religion-catholic:",
+   "discord": ":ogn_religion_catholic:",
+   "meaning": "The person's religion or faith is Catholic.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-orthodox",
+   "name": "Religion: Orthodox",
+   "category": "religion",
+   "slack": ":ogn-religion-orthodox:",
+   "discord": ":ogn_religion_orthodox:",
+   "meaning": "The person's religion or faith is Orthodox.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-mormon",
+   "name": "Religion: Mormon",
+   "category": "religion",
+   "slack": ":ogn-religion-mormon:",
+   "discord": ":ogn_religion_mormon:",
+   "meaning": "The person's religion or faith is Mormon.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-jehovah-witness",
+   "name": "Religion: Jehovah's Witness",
+   "category": "religion",
+   "slack": ":ogn-religion-jehovah-witness:",
+   "discord": ":ogn_religion_jehovah_witness:",
+   "meaning": "The person's religion or faith is Jehovah's Witness.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-judaism",
+   "name": "Religion: Jewish",
+   "category": "religion",
+   "slack": ":ogn-religion-judaism:",
+   "discord": ":ogn_religion_judaism:",
+   "meaning": "The person's religion or faith is Jewish.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-islam",
+   "name": "Religion: Muslim",
+   "category": "religion",
+   "slack": ":ogn-religion-islam:",
+   "discord": ":ogn_religion_islam:",
+   "meaning": "The person's religion or faith is Muslim.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-buddhism",
+   "name": "Religion: Buddhist",
+   "category": "religion",
+   "slack": ":ogn-religion-buddhism:",
+   "discord": ":ogn_religion_buddhism:",
+   "meaning": "The person's religion or faith is Buddhist.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-hinduism",
+   "name": "Religion: Hindu",
+   "category": "religion",
+   "slack": ":ogn-religion-hinduism:",
+   "discord": ":ogn_religion_hinduism:",
+   "meaning": "The person's religion or faith is Hindu.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-sikhism",
+   "name": "Religion: Sikh",
+   "category": "religion",
+   "slack": ":ogn-religion-sikhism:",
+   "discord": ":ogn_religion_sikhism:",
+   "meaning": "The person's religion or faith is Sikh.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-spiritual",
+   "name": "Religion: Spiritual",
+   "category": "religion",
+   "slack": ":ogn-religion-spiritual:",
+   "discord": ":ogn_religion_spiritual:",
+   "meaning": "The person's religion or faith is Spiritual.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-none",
+   "name": "Religion: None",
+   "category": "religion",
+   "slack": ":ogn-religion-none:",
+   "discord": ":ogn_religion_none:",
+   "meaning": "The person's religion or faith is none.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-other",
+   "name": "Religion: Other",
+   "category": "religion",
+   "slack": ":ogn-religion-other:",
+   "discord": ":ogn_religion_other:",
+   "meaning": "The person's religion or faith is Other.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "religion-non-practicing",
+   "name": "Religion: non-practicing",
+   "category": "religion",
+   "slack": ":ogn-religion-non-practicing:",
+   "discord": ":ogn_religion_non_practicing:",
+   "meaning": "A lapsed or cultural affiliation with the faith.",
+   "url": "https://genogramai.com/guide/genogram-symbols#religion-indicators"
+  },
+  {
+   "id": "social-class-upper",
+   "name": "Social class: Upper Class",
+   "category": "social-class",
+   "slack": ":ogn-social-class-upper:",
+   "discord": ":ogn_social_class_upper:",
+   "meaning": "Upper Class: wealthy / aristocracy.",
+   "url": "https://genogramai.com/guide/genogram-symbols#social-class"
+  },
+  {
+   "id": "social-class-upper-middle",
+   "name": "Social class: Upper-Middle",
+   "category": "social-class",
+   "slack": ":ogn-social-class-upper-middle:",
+   "discord": ":ogn_social_class_upper_middle:",
+   "meaning": "Upper-Middle: professionals / managers.",
+   "url": "https://genogramai.com/guide/genogram-symbols#social-class"
+  },
+  {
+   "id": "social-class-middle",
+   "name": "Social class: Middle Class",
+   "category": "social-class",
+   "slack": ":ogn-social-class-middle:",
+   "discord": ":ogn_social_class_middle:",
+   "meaning": "Middle Class: white collar / skilled.",
+   "url": "https://genogramai.com/guide/genogram-symbols#social-class"
+  },
+  {
+   "id": "social-class-working",
+   "name": "Social class: Working Class",
+   "category": "social-class",
+   "slack": ":ogn-social-class-working:",
+   "discord": ":ogn_social_class_working:",
+   "meaning": "Working Class: blue collar / manual.",
+   "url": "https://genogramai.com/guide/genogram-symbols#social-class"
+  },
+  {
+   "id": "social-class-poverty",
+   "name": "Social class: Poverty",
+   "category": "social-class",
+   "slack": ":ogn-social-class-poverty:",
+   "discord": ":ogn_social_class_poverty:",
+   "meaning": "Poverty: low income / unemployed.",
+   "url": "https://genogramai.com/guide/genogram-symbols#social-class"
+  },
+  {
+   "id": "education-no-formal",
+   "name": "Education: No formal education",
+   "category": "education",
+   "slack": ":ogn-education-no-formal:",
+   "discord": ":ogn_education_no_formal:",
+   "meaning": "Highest education: no formal education.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-primary",
+   "name": "Education: Primary / elementary",
+   "category": "education",
+   "slack": ":ogn-education-primary:",
+   "discord": ":ogn_education_primary:",
+   "meaning": "Highest education: primary / elementary.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-secondary",
+   "name": "Education: Secondary / high school",
+   "category": "education",
+   "slack": ":ogn-education-secondary:",
+   "discord": ":ogn_education_secondary:",
+   "meaning": "Highest education: secondary / high school.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-trade-vocational",
+   "name": "Education: Trade / vocational",
+   "category": "education",
+   "slack": ":ogn-education-trade-vocational:",
+   "discord": ":ogn_education_trade_vocational:",
+   "meaning": "Highest education: trade / vocational.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-some-college",
+   "name": "Education: Some college",
+   "category": "education",
+   "slack": ":ogn-education-some-college:",
+   "discord": ":ogn_education_some_college:",
+   "meaning": "Highest education: some college.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-associate",
+   "name": "Education: Associate's degree",
+   "category": "education",
+   "slack": ":ogn-education-associate:",
+   "discord": ":ogn_education_associate:",
+   "meaning": "Highest education: associate's degree.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-bachelor",
+   "name": "Education: Bachelor's degree",
+   "category": "education",
+   "slack": ":ogn-education-bachelor:",
+   "discord": ":ogn_education_bachelor:",
+   "meaning": "Highest education: bachelor's degree.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-master",
+   "name": "Education: Master's degree",
+   "category": "education",
+   "slack": ":ogn-education-master:",
+   "discord": ":ogn_education_master:",
+   "meaning": "Highest education: master's degree.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-doctorate",
+   "name": "Education: Doctorate / PhD",
+   "category": "education",
+   "slack": ":ogn-education-doctorate:",
+   "discord": ":ogn_education_doctorate:",
+   "meaning": "Highest education: doctorate / phd.",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "education-professional",
+   "name": "Education: Professional degree (MD/JD)",
+   "category": "education",
+   "slack": ":ogn-education-professional:",
+   "discord": ":ogn_education_professional:",
+   "meaning": "Highest education: professional degree (md/jd).",
+   "url": "https://genogramai.com/guide/genogram-symbols#education-level"
+  },
+  {
+   "id": "annotation-emotional-triangle",
+   "name": "Emotional triangle",
+   "category": "annotation",
+   "slack": ":ogn-annotation-emotional-triangle:",
+   "discord": ":ogn_emotional_triangle:",
+   "meaning": "Three people caught in one emotional pattern (a Bowen triangle), for example parents who route their conflict through a child.",
+   "url": "https://genogramai.com/symbols/triangulation"
+  },
+  {
+   "id": "annotation-household",
+   "name": "Household",
+   "category": "annotation",
+   "slack": ":ogn-annotation-household:",
+   "discord": ":ogn_annotation_household:",
+   "meaning": "The people who live together in one household.",
+   "url": "https://genogramai.com/symbols/household"
+  },
+  {
+   "id": "annotation-temporary-household",
+   "name": "Temporary household",
+   "category": "annotation",
+   "slack": ":ogn-annotation-temporary-household:",
+   "discord": ":ogn_temporary_household:",
+   "meaning": "A temporary living arrangement, such as a foster placement.",
+   "url": "https://genogramai.com/symbols/household"
+  },
+  {
+   "id": "annotation-secret",
+   "name": "Secret",
+   "category": "annotation",
+   "slack": ":ogn-annotation-secret:",
+   "discord": ":ogn_annotation_secret:",
+   "meaning": "A family secret, free on the chart or attached to a person or a relationship line.",
+   "url": "https://genogramai.com/guide/genogram-symbols#other-markers"
+  }
+ ]
+}
