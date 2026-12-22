@@ -12,7 +12,7 @@ export const LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const ATTRIBUTION_TEXT = 'Open Genogram Notation by GenogramAI (https://genogramai.com/notation), licensed CC BY 4.0.';
 export const NON_AFFILIATION =
   'The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). ' +
-  'Open Genogram Notation is published by GenogramAI, an independent product that is not affiliated with or endorsed by the authors or the publisher.';
+  'Open Genogram Notation is a joint effort by GenogramAI and OpenGenogram, independent products that are not affiliated with or endorsed by the authors or the publisher.';
 
 export const CORE_IDS = SYMBOL_LIST.filter(s => s.notation === 'standard').map(s => s.id);
 export const EXTENDED_IDS = SYMBOL_LIST.filter(s => s.notation === 'extended').map(s => s.id);

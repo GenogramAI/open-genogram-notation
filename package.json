@@ -5,6 +5,9 @@
   "type": "module",
   "license": "MIT AND CC-BY-4.0",
   "author": "GenogramAI (https://genogramai.com)",
+  "contributors": [
+    "OpenGenogram (https://opengenogram.com)"
+  ],
   "homepage": "https://genogramai.com/notation",
   "keywords": [
     "genogram",

@@ -6,7 +6,14 @@
 
 ![Open Genogram Notation, the modern genogram standard: genogram symbols for people, marriage, divorce, emotional relationship lines and medical shading](assets/marketing/open-genogram-notation-social-preview.png)
 
-An open standard for drawing genograms, published by GenogramAI under CC BY 4.0:
+An open standard for drawing genograms, free under CC BY 4.0. It is a joint effort by two genogram editors:
+
+| | |
+|---|---|
+| **[GenogramAI](https://genogramai.com)** | The full editor, with AI. Home of the [complete specification](https://genogramai.com/notation) and the MCP server. |
+| **[OpenGenogram](https://opengenogram.com)** | The simple editor, without AI. Home of the [searchable symbol guide](https://opengenogram.com/notation/). |
+
+What is in the standard:
 
 - **177 symbols with stable ids** (people, life status, partnerships, children, twins, emotional lines, medical shading and categories, heritage, religion, education, social class, immigration, annotations), each with a name, meaning, drawing rule and a standalone SVG.
 - **Two conformance levels.** Core covers the classic genogram conventions; Extended adds the modern symbols (gender diversity, chosen family, more emotional lines, colour-coded medical categories and more).
@@ -14,11 +21,12 @@ An open standard for drawing genograms, published by GenogramAI under CC BY 4.0:
 - **Genogram JSON 1.0**, an interchange format for a whole genogram, with a JSON Schema.
 - A **validator** and a **reference SVG renderer** (this package).
 
-The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is published by GenogramAI, an independent product that is not affiliated with or endorsed by the authors or the publisher.
+The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is a joint effort by GenogramAI and OpenGenogram, independent products that are not affiliated with or endorsed by the authors or the publisher.
 
 | | |
 |---|---|
 | Spec (human-readable) | https://genogramai.com/notation |
+| Simple guide: search and download every symbol | https://opengenogram.com/notation/ |
 | Spec, version 1.0 permalink | https://genogramai.com/notation/v1 |
 | Spec as Markdown | [SPEC.md](SPEC.md) |
 | Genogram JSON schema | https://genogramai.com/schemas/genogram/v1.json ([schema/genogram-v1.json](schema/genogram-v1.json)) |
