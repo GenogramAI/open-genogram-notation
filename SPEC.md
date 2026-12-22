@@ -9,7 +9,7 @@
 
 Open Genogram Notation is an open standard for drawing genograms: stable ids for every symbol and line, two conformance levels, layout, accessibility and key rules, and Genogram JSON, an interchange format for a whole genogram.
 
-The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is a joint effort by GenogramAI and OpenGenogram, independent products that are not affiliated with or endorsed by the authors or the publisher.
+The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is made by GenogramAI in collaboration with OpenGenogram. Both are independent products that are not affiliated with or endorsed by the authors or the publisher.
 
 ## 1. Conformance levels
 

@@ -6,12 +6,12 @@
 
 ![Open Genogram Notation, the modern genogram standard: genogram symbols for people, marriage, divorce, emotional relationship lines and medical shading](assets/marketing/open-genogram-notation-social-preview.png)
 
-An open standard for drawing genograms, free under CC BY 4.0. It is a joint effort by two genogram editors:
+An open standard for drawing genograms, free under CC BY 4.0. OpenGenogram and GenogramAI collaborate on it:
 
 | | |
 |---|---|
 | **[GenogramAI](https://genogramai.com)** | The full editor, with AI. Home of the [complete specification](https://genogramai.com/notation) and the MCP server. |
-| **[OpenGenogram](https://opengenogram.com)** | The simple editor, without AI. Home of the [searchable symbol guide](https://opengenogram.com/notation/). |
+| **[OpenGenogram](https://opengenogram.com)** | The simple editor, without AI. Home of the [symbol guide](https://opengenogram.com/notation/), with a page for every symbol. [Open the editor](https://opengenogram.com/app/). |
 
 What is in the standard:
 
@@ -21,12 +21,14 @@ What is in the standard:
 - **Genogram JSON 1.0**, an interchange format for a whole genogram, with a JSON Schema.
 - A **validator** and a **reference SVG renderer** (this package).
 
-The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is a joint effort by GenogramAI and OpenGenogram, independent products that are not affiliated with or endorsed by the authors or the publisher.
+The Core level follows the conventions described by McGoldrick, Gerson and Petry in Genograms: Assessment and Treatment (W. W. Norton). Open Genogram Notation is made by GenogramAI in collaboration with OpenGenogram. Both are independent products that are not affiliated with or endorsed by the authors or the publisher.
 
 | | |
 |---|---|
 | Spec (human-readable) | https://genogramai.com/notation |
-| Simple guide: search and download every symbol | https://opengenogram.com/notation/ |
+| Symbol guide: meaning, drawing rule and example family for each symbol | https://opengenogram.com/notation/ |
+| License in plain words, with the full text | https://opengenogram.com/notation/license/ |
+| Missing a symbol or found a mistake? | [Open an issue](https://github.com/GenogramAI/open-genogram-notation/issues) or use the [contact form](https://opengenogram.com/contact/#symbol) |
 | Spec, version 1.0 permalink | https://genogramai.com/notation/v1 |
 | Spec as Markdown | [SPEC.md](SPEC.md) |
 | Genogram JSON schema | https://genogramai.com/schemas/genogram/v1.json ([schema/genogram-v1.json](schema/genogram-v1.json)) |
