@@ -27,6 +27,7 @@ The Core level follows the conventions described by McGoldrick, Gerson and Petry
 |---|---|
 | Spec (human-readable) | https://genogramai.com/notation |
 | Symbol guide: meaning, drawing rule and example family for each symbol | https://opengenogram.com/notation/ |
+| Printable one-page sheets (PDF and PNG), with a blank template | https://opengenogram.com/notation/printables/ |
 | License in plain words, with the full text | https://opengenogram.com/notation/license/ |
 | Missing a symbol or found a mistake? | [Open an issue](https://github.com/GenogramAI/open-genogram-notation/issues) or use the [contact form](https://opengenogram.com/contact/#symbol) |
 | Spec, version 1.0 permalink | https://genogramai.com/notation/v1 |
