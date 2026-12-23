@@ -13,6 +13,8 @@ An open standard for drawing genograms, free under CC BY 4.0. OpenGenogram and G
 | **[GenogramAI](https://genogramai.com)** | The full editor, with AI. Home of the [complete specification](https://genogramai.com/notation) and the MCP server. |
 | **[OpenGenogram](https://opengenogram.com)** | The simple editor, without AI. Home of the [symbol guide](https://opengenogram.com/notation/), with a page for every symbol. [Open the editor](https://opengenogram.com/app/). |
 
+**Jump to:** [Symbols and examples](#genogram-symbols-and-examples) · [Use the symbols](#use-the-symbols) · [Code](#validate-and-render-a-genogram-nodejs-2010) · [AI assistants](#from-an-ai-assistant) · [Cite](#how-to-cite) · [Contribute](#contributing)
+
 What is in the standard:
 
 - **177 symbols with stable ids** (people, life status, partnerships, children, twins, emotional lines, medical shading and categories, heritage, religion, education, social class, immigration, annotations), each with a name, meaning, drawing rule and a standalone SVG.
@@ -34,7 +36,7 @@ The Core level follows the conventions described by McGoldrick, Gerson and Petry
 | Spec as Markdown | [SPEC.md](SPEC.md) |
 | Genogram JSON schema | https://genogramai.com/schemas/genogram/v1.json ([schema/genogram-v1.json](schema/genogram-v1.json)) |
 | Symbol dataset | https://genogramai.com/genogram-symbols.json ([dist/genogram-symbols.json](dist/genogram-symbols.json)) |
-| MCP server (for AI assistants) | https://genogramai.com/api/mcp |
+| MCP servers (for AI assistants) | [Two, both free](#from-an-ai-assistant) |
 | Downloads (SVG, PNG, sprite, draw.io) | https://genogramai.com/downloads/open-genogram-notation/ |
 
 ## Genogram symbols and examples
@@ -54,7 +56,7 @@ Free to use under CC BY 4.0 with the attribution below. Full-size images are in 
 | ![Example clinical genogram with emotional, medical, heritage, religion and education layers](assets/marketing/genogram-example-clinical-layers.png) | ![Open Genogram Notation 1.0 overview card with 18 common genogram symbols](assets/marketing/open-genogram-notation-standard.png) |
 | **Example: clinical genogram with layers** | **Overview card** |
 
-Draw these online for free in the [GenogramAI free genogram maker](https://genogramai.com/free-genogram-maker).
+Draw these online for free in the [GenogramAI genogram maker](https://genogramai.com/free-genogram-maker) or the [OpenGenogram editor](https://opengenogram.com/app/).
 
 ## What is in this repository
 
@@ -141,51 +143,43 @@ People, births, deaths, couples, children, adoption and twins go into standard G
 
 ### From an AI assistant
 
-Add the MCP server `https://genogramai.com/api/mcp` to any MCP client (Claude, ChatGPT, Cursor and others). It serves the symbols, the drawing rules, this spec and the schema, and can validate and render Genogram JSON.
+| MCP server | What it does |
+|---|---|
+| `https://genogramai.com/api/mcp` | The symbols, drawing rules, this spec and the schema. Validates and renders Genogram JSON. |
+| `https://opengenogram.com/mcp` | Look up a symbol, get its guide page, printable sheets and a ready citation. Read-only. [How to connect](https://opengenogram.com/notation/mcp/) |
+
+Both work with Claude, ChatGPT, Cursor and other MCP clients, with no key.
 
 ## Where to find it
 
 | Place | What | Status |
 |---|---|---|
 | [JSON Schema Store](https://www.schemastore.org) | Genogram JSON schema for `*.genogram.json` files (VS Code, JetBrains and other editors) | [merged](https://github.com/SchemaStore/schemastore/pull/6802) |
-| [draw.io libraries](https://github.com/jgraph/drawio-libs) | Link to the draw.io shape library | [closed, not merged](https://github.com/jgraph/drawio-libs/pull/34); the library is in [drawio/](drawio) here |
-| [Excalidraw libraries](https://libraries.excalidraw.com) | Excalidraw library of 31 core symbols | [submitted](https://github.com/excalidraw/excalidraw-libraries/pull/3056) |
-| [Mermaid](https://github.com/mermaid-js/mermaid) | Notation reference for the requested pedigree / family diagram type | [discussion](https://github.com/mermaid-js/mermaid/issues/1589) |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.genogramai/genogram-symbols) | MCP server `com.genogramai/genogram-symbols` | listed |
 | [Glama](https://glama.ai/mcp/connectors/com.genogramai/genogram-symbols) | MCP connector listing | listed |
-| [Awesome Remote MCP Servers](https://github.com/punkpeye/awesome-remote-mcp-servers) | MCP server | [submitted](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/7041) |
 | Awesome MCP Servers lists | MCP server | listed in [TensorBlock](https://github.com/TensorBlock/awesome-mcp-servers/pull/7861), [mcpHQ](https://github.com/mcpHQ/awesome-mcp-servers/pull/1229) and [Sagargupta16](https://github.com/Sagargupta16/awesome-mcp-servers/pull/700) |
-| [Awesome Genealogy](https://github.com/lgg/awesome-genealogy) | The standard, under GEDCOM and Data Standards | [submitted](https://github.com/lgg/awesome-genealogy/pull/17) |
-| [Awesome Open Standards](https://github.com/kaypee90/awesome-open-standards) | The standard | [submitted](https://github.com/kaypee90/awesome-open-standards/pull/47) |
 | [Awesome Genograms](https://github.com/awesomedirectory/awesome-genograms) | The standard, under Open Standards & Symbol Sets | listed |
 | [Hugging Face](https://huggingface.co/datasets/GenogramAI/open-genogram-notation) | Symbol dataset (177 rows), schema and examples | listed |
-| [FAIRsharing](https://fairsharing.org/9516) | Standard record (model and format) | in curation |
-| [GEDCOM registries](https://github.com/FamilySearch/GEDCOM-registries) | `_OGN_` GEDCOM 7 extension tags ([crosswalk](docs/gedcom-crosswalk.md)) | [submitted](https://github.com/FamilySearch/GEDCOM-registries/pull/339) |
-| [Awesome JSON Schema](https://github.com/sourcemeta/awesome-jsonschema) | Genogram JSON, under Related Specifications | [submitted](https://github.com/sourcemeta/awesome-jsonschema/pull/79) |
 | [Grok Build Directory](https://grok-build.directory/plugins/open-genogram-notation) | MCP server plugin | listed |
-| [AlternativeTo](https://alternativeto.net/software/open-genogram-notation/) | The standard | submitted |
-| [mcpservers.org](https://mcpservers.org) | MCP server | submitted |
-| [genogramai.com/notation](https://genogramai.com/notation) | Spec, downloads and MCP server | live |
 
 ## How to cite
 
-APA:
-
-> GenogramAI. (2026). Open Genogram Notation (Version 1.0) [Standard and dataset]. https://genogramai.com/notation/v1
-
-BibTeX:
+> GenogramAI. (2026). *Open Genogram Notation* (Version 1.0.3). Zenodo. https://doi.org/10.5281/zenodo.24801618
 
 ```bibtex
 @misc{genogramai_ogn_2026,
-  author       = {{GenogramAI}},
-  title        = {Open Genogram Notation},
-  version      = {1.0},
-  year         = {2026},
-  month        = dec,
-  howpublished = {\url{https://genogramai.com/notation/v1}},
-  note         = {Symbol dataset, Genogram JSON 1.0 format and conformance rules. Licensed CC BY 4.0}
+  author    = {{GenogramAI}},
+  title     = {Open Genogram Notation},
+  version   = {1.0.3},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24801618},
+  url       = {https://doi.org/10.5281/zenodo.24801618}
 }
 ```
+
+The DOI always resolves to the latest version. MLA, Chicago and AMA versions, and files for Zotero and EndNote, are at [opengenogram.com/notation/#cite](https://opengenogram.com/notation/#cite). Machine-readable: [CITATION.cff](CITATION.cff).
 
 ## Attribution
 
@@ -223,9 +217,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how proposals are reviewed and releas
 
 If Open Genogram Notation helps you, please **star this repository** so other clinicians, teachers and developers can find it, and link to https://genogramai.com/notation when you use it. Questions go in [Discussions](https://github.com/GenogramAI/open-genogram-notation/discussions); see [SUPPORT.md](SUPPORT.md).
 
-
-## Cite
-
-GenogramAI (2026). *Open Genogram Notation* (Version 1.0.3). Zenodo. https://doi.org/10.5281/zenodo.24801618
-
-The DOI always resolves to the latest version. Machine-readable citation: [CITATION.cff](CITATION.cff).

@@ -182,11 +182,81 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
   // Row pitch (rule L1): each row is as tall as its tallest label block plus room for the
   // sibship line of the row below, so rows are evenly compact instead of a fixed large pitch.
   const TOP = 70 + (doc.title ? 34 : 0);
+  const rowIds = (g: number) => [...L.x.keys()].filter(id => L.gen.get(id) === g);
+  // Where a family's child line starts along its couple line.
+  const dropX = (f: Family) => {
+    const p = f.parents.length === 2 && L.partnerships.find(q => q.idx === f.partnership);
+    if (!p || !L.x.has(p.a) || !L.x.has(p.b))
+      return px(f.parents[0]);
+    const [l, r] = px(p.a) <= px(p.b) ? [p.a, p.b] : [p.b, p.a];
+    const xl = px(l), xr = px(r);
+    const inner = L.gen.get(l) === L.gen.get(r) ? rowIds(L.gen.get(l)!).filter(id => px(id) > xl && px(id) < xr).map(px) : [];
+    if (!inner.length)
+      return (xl + xr) / 2;
+    // farther partner = the one not adjacent to the hub; drop in the last gap before it
+    const ties = (id: string) => L.families.filter(f => f.parents.includes(id)).length + (doc.partnerships ?? []).filter(q => q.partners.includes(id)).length;
+    return ties(l) >= ties(r) ? (Math.max(...inner) + xr) / 2 : (xl + Math.min(...inner)) / 2;
+  };
+  // Two families whose child lines would run into each other get a height each, so nobody seems
+  // to be the child of the wrong couple. Lane 0 is the highest.
+  const LANE = 12, laneOf = new Map<string, number>(), lanesIn = new Map<number, number>(), shiftOf = new Map<string, number>();
+  {
+    type Line = { f: Family; xs: number[]; drop: number };
+    const rows = new Map<number, Line[]>();
+    for (const f of L.families) {
+      const kids = [...new Set(f.allChildren.map(c => c.id))].filter(id => L.x.has(id) && L.homeFamily.get(id) === f);
+      if (!kids.length || !f.parents.every(p => L.x.has(p)))
+        continue;
+      const g = L.gen.get(kids[0])!;
+      const xs = kids.map((k) => { const t = people.get(k)!.twin?.group, m = t ? kids.filter(q => people.get(q)!.twin?.group === t) : [k]; return m.reduce((s, q) => s + px(q), 0) / m.length; });
+      rows.set(g, [...(rows.get(g) ?? []), { f, xs, drop: dropX(f) }]);
+    }
+    const lo = (a: Line) => Math.min(a.drop, ...a.xs), hi = (a: Line) => Math.max(a.drop, ...a.xs);
+    const wide = (a: Line) => hi(a) - lo(a) > 0.5, near = (x: number, y: number) => Math.abs(x - y) < 6;
+    const meet = (a: Line, b: Line) => (wide(a) || wide(b)) && lo(a) < hi(b) + 8 && lo(b) < hi(a) + 8;
+    const inside = (x: number, a: Line) => x > lo(a) - 6 && x < hi(a) + 6;
+    // Cost of drawing a above b: crossings, and (much worse) two upright lines on top of each other.
+    const cost = (a: Line, b: Line) => (inside(b.drop, a) ? 1 : 0) + a.xs.filter(x => inside(x, b)).length + (a.xs.some(x => near(x, b.drop)) ? 100 : 0);
+    for (const [g, all] of rows) {
+      const left = new Set(all);
+      while (left.size) {
+        const grp = [[...left][0]];
+        left.delete(grp[0]);
+        for (const a of grp)
+          for (const b of [...left])
+            if (meet(a, b)) { left.delete(b); grp.push(b); }
+        if (grp.length < 2)
+          continue;
+        // Both ways round clash: start one family's line a little to the side.
+        for (const a of grp)
+          for (const b of grp)
+            if (a !== b && a.f.parents.length === 2 && ((a.xs.some(x => near(x, b.drop)) && b.xs.some(x => near(x, a.drop))) || near(a.drop, b.drop))) {
+              a.drop += 16;
+              shiftOf.set(a.f.key, 16);
+            }
+        const total = (o: Line[]) => o.reduce((s, a, i) => s + o.slice(i + 1).reduce((t, b) => t + (meet(a, b) ? cost(a, b) : 0), 0), 0);
+        let best = grp, bs = total(grp);
+        if (grp.length <= 6) {
+          const walk = (o: Line[], rest: Line[]): void => { if (!rest.length) { const t = total(o); if (t < bs) { bs = t; best = o; } } else rest.forEach((x, i) => walk([...o, x], rest.filter((_, j) => j !== i))); };
+          walk([], grp);
+        }
+        else {
+          best = grp.slice();
+          for (let n = 0; n < best.length; n++)
+            for (let i = 0; i + 1 < best.length; i++)
+              if (cost(best[i + 1], best[i]) < cost(best[i], best[i + 1]))
+                [best[i], best[i + 1]] = [best[i + 1], best[i]];
+        }
+        best.forEach((a, i) => laneOf.set(a.f.key, Math.max(0, ...best.slice(0, i).filter(b => meet(a, b)).map(b => laneOf.get(b.f.key)! + 1))));
+        lanesIn.set(g, Math.max(lanesIn.get(g) ?? 0, ...best.map(a => laneOf.get(a.f.key)!)));
+      }
+    }
+  }
   const rowY: number[] = [0];
   for (let g = 0; g < L.maxGen; g++) {
     const members = doc.people.filter(p => L.x.has(p.id) && L.gen.get(p.id) === g);
     const lab = Math.max(28, ...members.map(p => labelDepth(p, doc)));
-    rowY[g + 1] = rowY[g] + Math.max(148, lab + 34 + H + 34);
+    rowY[g + 1] = rowY[g] + Math.max(148, lab + 34 + H + 34) + LANE * (lanesIn.get(g + 1) ?? 0);
   }
   const rowOf = (g: number) => rowY[g] ?? g * 150;
   const py = (id: string) => rowOf(L.gen.get(id)!) + TOP;
@@ -229,15 +299,7 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     // Children of this couple drop from the middle of the line nearest the farther partner.
     const fam = L.families.find(f => f.partnership === p.idx);
     if (fam) {
-      let dx = midX;
-      if (sameRow && level > 0) {
-        const inner = rowMembers(L.gen.get(l)!).filter(id => px(id) > xl && px(id) < xr).map(px);
-        // farther partner = the one not adjacent to the hub; drop in the last gap before it
-        const hubIsLeft = (L.families.filter(f => f.parents.includes(l)).length + (doc.partnerships ?? []).filter(q => q.partners.includes(l)).length) >=
-          (L.families.filter(f => f.parents.includes(r)).length + (doc.partnerships ?? []).filter(q => q.partners.includes(r)).length);
-        dx = hubIsLeft ? (Math.max(...inner) + xr) / 2 : (xl + Math.min(...inner)) / 2;
-      }
-      dropOf.set(fam.key, { x: dx, y: lineY });
+      dropOf.set(fam.key, { x: dropX(fam) + (shiftOf.get(fam.key) ?? 0), y: lineY });
     }
     // Dates on the line (rule L4).
     const ABBR: Record<string, string> = { married: 'm', separated: 's', divorced: 'd', reconciled: 'rec', remarried: 'rem', widowed: 'wid', affair_start: 'aff', affair_end: 'aff end' };
@@ -262,7 +324,8 @@ export function renderGenogram(doc: GenogramDoc, opts: RenderOptions = {}): Rend
     const away = kids.filter(k => L.homeFamily.get(k) !== f);
     if (home.length) {
       const childY = py(home[0]);
-      const sibY = childY - H - 34;
+      const top = lanesIn.get(L.gen.get(home[0])!) ?? 0;
+      const sibY = childY - H - 34 - LANE * (top - (laneOf.get(f.key) ?? top));
       // Twins share one point on the sibship line (rule L6).
       const twinPoint = new Map<string, number>();
       const tgroups = new Map<string, string[]>();
